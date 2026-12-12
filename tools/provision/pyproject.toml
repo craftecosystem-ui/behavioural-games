@@ -4,19 +4,19 @@ version = "0.1.0"
 description = "SHRIII kiosk provisioning CLI (KSK-09, KSK-10, PRV-07): register a kiosk with the API, mint step-ca enrolment tokens, enrol the device certificate, write the device config, verify health, render and validate the Ubuntu Core model and wave-freeze validation-set assertions."
 requires-python = ">=3.13"
 dependencies = [
-  "httpx>=0.28",
-  "cryptography>=44",
-  "PyJWT>=2.10",
+  "httpx>=0.29.0",
+  "cryptography>=51.0.1",
+  "PyJWT>=2.15.1",
 ]
 
 [project.scripts]
 shriii-provision = "shriii_provision.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.14", "mypy>=1.18"]
+dev = ["pytest>=9.2.0", "ruff>=0.17.7", "mypy>=2.4.1"]
 
 [build-system]
-requires = ["hatchling>=1.27"]
+requires = ["hatchling>=1.33.0"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]

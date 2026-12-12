@@ -14,13 +14,7 @@ import { asArray, asNumber, asRecord, asString } from '../api/types';
 
 export const ROTATING_BLOCKS = ['A', 'B', 'C'] as const;
 export type AdministrationBlock =
-  | 'X'
-  | 'A'
-  | 'B'
-  | 'C'
-  | 'performance'
-  | 'teamwork'
-  | 'retest_short';
+  'X' | 'A' | 'B' | 'C' | 'performance' | 'teamwork' | 'retest_short';
 
 const ADMIN_BLOCKS: readonly AdministrationBlock[] = [
   'X',

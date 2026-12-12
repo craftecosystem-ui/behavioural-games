@@ -15,13 +15,7 @@ import { validateUploadBatchResult } from '@shriii/contracts/validators/upload-b
 import type { SqliteOutbox } from '@shriii/outbox-sqlite';
 
 export type UploaderState =
-  | 'disabled'
-  | 'idle'
-  | 'uploading'
-  | 'backoff'
-  | 'paused'
-  | 'blocked_upgrade_required'
-  | 'stopped';
+  'disabled' | 'idle' | 'uploading' | 'backoff' | 'paused' | 'blocked_upgrade_required' | 'stopped';
 
 export interface UploaderStatus {
   readonly state: UploaderState;

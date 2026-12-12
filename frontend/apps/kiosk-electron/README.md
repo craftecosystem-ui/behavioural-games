@@ -50,6 +50,6 @@ pnpm --filter @shriii/kiosk-electron pack               # renderer + main + elec
 node scripts/smoke.mjs --exe "release/win-unpacked/SHRIII Kiosk.exe"   # self-test the packed app
 # Linux artefacts from Windows: cross-pack, then build/verify in a container
 npx electron-builder --linux dir --x64 --config electron-builder.yml
-docker run --rm -v "$PWD:/app" node:24-trixie-slim sh /app/scripts/linux-smoke.sh
-docker run --rm -v "$PWD:/app" node:24-trixie-slim sh /app/scripts/linux-dist.sh "snap AppImage"
+docker run --rm -v "$PWD:/app" node:26-trixie-slim sh /app/scripts/linux-smoke.sh
+docker run --rm -v "$PWD:/app" node:26-trixie-slim sh /app/scripts/linux-dist.sh "snap AppImage"
 ```

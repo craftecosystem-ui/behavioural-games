@@ -23,14 +23,7 @@ import { MELA } from '../palettes.ts';
 import { ArtRandom } from '../rand.ts';
 
 export type StallGoods =
-  | 'spice'
-  | 'fruit'
-  | 'pots'
-  | 'bangles'
-  | 'fabric'
-  | 'sweets'
-  | 'flowers'
-  | 'toys';
+  'spice' | 'fruit' | 'pots' | 'bangles' | 'fabric' | 'sweets' | 'flowers' | 'toys';
 
 export interface StallStyle {
   readonly goods: StallGoods;

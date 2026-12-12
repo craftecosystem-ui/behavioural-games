@@ -22,7 +22,7 @@
     "lint": "biome check ."
   },
   "dependencies": {
-    "electron-updater": "6.8.9"
+    "electron-updater": "6.8.11"
   },
   "devDependencies": {
     "@shriii/contracts": "workspace:*",
@@ -30,11 +30,11 @@
     "@shriii/kiosk-game": "workspace:*",
     "@shriii/outbox-sqlite": "workspace:*",
     "@shriii/session-crypto": "workspace:*",
-    "@types/node": "^24.19.2",
-    "electron": "44.9.1",
+    "@types/node": "^24.19.5",
+    "electron": "45.7.0",
     "electron-builder": "26.18.0",
     "esbuild": "0.28.2",
     "typescript": "7.0.2",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   }
 }

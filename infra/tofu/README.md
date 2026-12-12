@@ -37,8 +37,8 @@ a KMS-backed ceremony, never in OpenTofu state). `deploy.yml` then runs the `mig
 ## Validation
 
 `tofu fmt -check` and `tofu validate` run in CI (`infra` job in `.github/workflows/ci.yml`) for both environments and
-the bootstrap root. They pass locally with OpenTofu 1.10 (`ghcr.io/opentofu/opentofu:1.10`) and the AWS provider
-6.x. Region policy: variable validations, a `check` block in `platform/` and a CI grep allow only `ap-south-1` and
+the bootstrap root, on OpenTofu 1.13 (`tofu_version` in the workflow; locally `ghcr.io/opentofu/opentofu:1.13`) and the
+AWS provider 6.x. Region policy: variable validations, a `check` block in `platform/` and a CI grep allow only `ap-south-1` and
 `ap-south-2`.
 
 ## Not yet covered (documented gaps)

@@ -40,8 +40,8 @@ export function drawFeatures(
   const ink = 0x2a1a14;
   const browCol = a.hair === GREY_HAIR ? 0x9a928c : darken(a.hair, 0.1);
   const s = Math.sin(yaw);
-  const W = (x: number): { x: number; facing: number } => faceWrap(x, yaw);
-  const center = W(0);
+  const wrapX = (x: number): { x: number; facing: number } => faceWrap(x, yaw);
+  const center = wrapX(0);
 
   if (p.flush > 0.01)
     g.ellipse(center.x * 0.8, cy - 8, 32 - 10 * s, 26).fill({
@@ -50,7 +50,7 @@ export function drawFeatures(
     });
   if (p.blush > 0.01)
     for (const sx of [-1, 1]) {
-      const c = W(sx * 24);
+      const c = wrapX(sx * 24);
       if (c.facing < 0.1) continue;
       g.ellipse(c.x, cy + 14, 8 * c.facing ** 0.6, 5).fill({
         color: 0xf06a6a,
@@ -60,8 +60,8 @@ export function drawFeatures(
   if (p.browAngle > 0.25) {
     const n = p.browAngle > 0.45 ? 3 : 2;
     for (let k = 0; k < n; k++) {
-      const x0 = W(-6 + k * 6 - 3).x;
-      const x1 = W(-6 + k * 6 + 3).x;
+      const x0 = wrapX(-6 + k * 6 - 3).x;
+      const x1 = wrapX(-6 + k * 6 + 3).x;
       g.moveTo(x0, cy - 30 - k)
         .lineTo(x1, cy - 33 - k)
         .stroke({ width: 1.6, color: darken(skin, 0.35), alpha: 0.8 });
@@ -69,13 +69,13 @@ export function drawFeatures(
   }
 
   if (a.facialHair === 'beard') {
-    const L = W(-36).x;
-    const R = W(36).x;
+    const L = wrapX(-36).x;
+    const R = wrapX(36).x;
     g.moveTo(L, cy + 4)
       .quadraticCurveTo(L, cy + 52, center.x, cy + 58)
       .quadraticCurveTo(R + 6 * s, cy + 52, R + 4 * s, cy + 4)
-      .quadraticCurveTo(W(30).x, cy + 30, center.x, cy + 32)
-      .quadraticCurveTo(W(-30).x, cy + 30, L, cy + 4)
+      .quadraticCurveTo(wrapX(30).x, cy + 30, center.x, cy + 32)
+      .quadraticCurveTo(wrapX(-30).x, cy + 30, L, cy + 4)
       .fill(a.hair);
   } else if (a.facialHair === 'stubble') {
     g.ellipse(center.x, cy + 30, 26 - 6 * s, 16).fill({ color: darken(skin, 0.3), alpha: 0.18 });
@@ -85,7 +85,7 @@ export function drawFeatures(
   const open = p.eyeOpen * (1 - f.blink);
   const eyePos: { x: number; w: number; sx: -1 | 1 }[] = [];
   for (const sx of [-1, 1] as const) {
-    const e = W(sx * 15);
+    const e = wrapX(sx * 15);
     if (e.facing < 0.12) continue;
     const fw = Math.min(1, e.facing) ** 0.7;
     eyePos.push({ x: e.x, w: fw, sx });
@@ -152,7 +152,7 @@ export function drawFeatures(
 
   // Brows.
   for (const sx of [-1, 1] as const) {
-    const e = W(sx * 15);
+    const e = wrapX(sx * 15);
     if (e.facing < 0.12) continue;
     const fw = Math.min(1, e.facing) ** 0.7;
     const lift = p.browLift + (sx === 1 ? p.browAsym : -p.browAsym * 0.3);
@@ -176,7 +176,7 @@ export function drawFeatures(
       .stroke({ width: 1.4, color: darken(skin, 0.18 + s * 0.1), alpha: 0.7 });
   }
   if (a.noseRing) {
-    const r = W(-5);
+    const r = wrapX(-5);
     if (r.facing > 0.1) g.circle(r.x + 3 * s, cy + 17, 3).stroke({ width: 1.4, color: MELA.brass });
   }
   if (a.bindi && center.facing > 0.15) g.circle(center.x - 1.5 * s, cy - 21, 2.8).fill(MELA.kumkum);
@@ -190,9 +190,9 @@ export function drawFeatures(
   // Mouth: expression curve plus the speech viseme.
   const my = cy + 27;
   const mw = 11 * p.mouthWidth * f.mouthWidth;
-  const L = W(-mw);
-  const R = W(mw);
-  const C = W(0);
+  const L = wrapX(-mw);
+  const R = wrapX(mw);
+  const C = wrapX(0);
   const ctrlX = 2 * C.x - (L.x + R.x) / 2;
   const o = clamp(p.mouthOpen + f.mouthOpen * (1 - p.mouthOpen * 0.5), 0, 1);
   const sm = p.smile * (1 - f.mouthRound * 0.7);
@@ -238,14 +238,14 @@ export function drawFeatures(
   }
   if (a.age > 0.6)
     for (const sx of [-1, 1]) {
-      const c = W(sx * (mw + 6));
+      const c = wrapX(sx * (mw + 6));
       if (c.facing < 0.15) continue;
       g.moveTo(c.x, my - 8)
         .quadraticCurveTo(c.x + sx * 3, my - 2, c.x, my + 4)
         .stroke({ width: 1.3, color: darken(skin, 0.28), alpha: 0.7 });
     }
   if (a.facialHair === 'moustache' || a.facialHair === 'beard') {
-    const pts = [-15, -8, 0, 8, 15].map((x) => W(x).x);
+    const pts = [-15, -8, 0, 8, 15].map((x) => wrapX(x).x);
     const [x0, x1, x2, x3, x4] = pts as [number, number, number, number, number];
     g.moveTo(x0, my - 3)
       .quadraticCurveTo(x1, my - 11, x2, my - 7)

@@ -9,14 +9,7 @@ import type { CharacterRole } from '../../core/contracts.ts';
 import { MELA } from '../palettes.ts';
 
 export type LowerGarment =
-  | 'sari'
-  | 'nauvari'
-  | 'mekhela'
-  | 'dhoti'
-  | 'mundu'
-  | 'salwar'
-  | 'pants'
-  | 'lehenga';
+  'sari' | 'nauvari' | 'mekhela' | 'dhoti' | 'mundu' | 'salwar' | 'pants' | 'lehenga';
 export type UpperGarment = 'blouse' | 'kurta' | 'kurta_long' | 'shirt' | 'kameez' | 'vest_shirt';
 export type Drape = 'none' | 'pallu' | 'dupatta' | 'gamcha' | 'shawl' | 'chador';
 export type HairStyle = 'bun' | 'braid' | 'short' | 'bald_sides' | 'long_open' | 'bob' | 'covered';

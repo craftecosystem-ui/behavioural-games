@@ -15,13 +15,7 @@ import { trimTrailingSlashes } from '../core/url.ts';
 import type { KioskOutbox } from './outbox/types.ts';
 
 export type UploaderState =
-  | 'disabled'
-  | 'idle'
-  | 'uploading'
-  | 'backoff'
-  | 'paused'
-  | 'blocked_upgrade_required'
-  | 'stopped';
+  'disabled' | 'idle' | 'uploading' | 'backoff' | 'paused' | 'blocked_upgrade_required' | 'stopped';
 
 /** Observable uploader status (devtools, device_health). */
 export interface UploaderStatus {

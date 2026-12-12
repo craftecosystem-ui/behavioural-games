@@ -54,7 +54,7 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           enable-cache: true
-          python-version: "3.14"
+          python-version: "3.15"
       - run: uv sync --all-packages
       # The per-indicator table is a report: the blocking recovery targets are the ones the simulator test suite
       # asserts (slow-tests job). Indicators below sqrt(parallel reliability) - tolerance are annotated.
@@ -91,7 +91,7 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           enable-cache: true
-          python-version: "3.14"
+          python-version: "3.15"
       - run: uv sync --all-packages
       - name: Slow statistical and recovery tests
         env:
@@ -132,7 +132,7 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           enable-cache: true
-          python-version: "3.14"
+          python-version: "3.15"
       - run: uv sync --all-packages
       - name: Demo pipeline
         env:

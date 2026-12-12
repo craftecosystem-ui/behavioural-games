@@ -42,5 +42,7 @@
     "formatter": { "quoteStyle": "single", "semicolons": "always", "trailingCommas": "all" }
   },
   "json": { "formatter": { "indentWidth": 2 } },
+  "markdown": { "formatter": { "enabled": false }, "linter": { "enabled": false } },
+  "yaml": { "formatter": { "enabled": false }, "linter": { "enabled": false } },
   "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } }
 }

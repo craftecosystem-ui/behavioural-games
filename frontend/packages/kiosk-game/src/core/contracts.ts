@@ -644,32 +644,13 @@ export interface Backdrop {
 }
 
 export type CharacterRole =
-  | 'guide'
-  | 'player'
-  | 'customer'
-  | 'assistant'
-  | 'partner'
-  | 'inspector'
-  | 'vendor';
+  'guide' | 'player' | 'customer' | 'assistant' | 'partner' | 'inspector' | 'vendor';
 
 export type Expression =
-  | 'neutral'
-  | 'happy'
-  | 'thinking'
-  | 'surprised'
-  | 'calm'
-  | 'annoyed'
-  | 'angry';
+  'neutral' | 'happy' | 'thinking' | 'surprised' | 'calm' | 'annoyed' | 'angry';
 
 export type CharacterAnimation =
-  | 'idle'
-  | 'wave'
-  | 'nod'
-  | 'point'
-  | 'walk_in'
-  | 'walk_out'
-  | 'celebrate'
-  | 'shrug';
+  'idle' | 'wave' | 'nod' | 'point' | 'walk_in' | 'walk_out' | 'celebrate' | 'shrug';
 
 /** Character to create. Customer `toneLevel` (0 calm .. 4 hostile) is a stimulus property, never player sensing. */
 export interface CharacterSpec {
@@ -715,13 +696,7 @@ export interface UiButton {
 }
 
 export type ParticleKind =
-  | 'confetti'
-  | 'sparkle'
-  | 'dust'
-  | 'petals'
-  | 'smoke'
-  | 'coins'
-  | 'leaves';
+  'confetti' | 'sparkle' | 'dust' | 'petals' | 'smoke' | 'coins' | 'leaves';
 
 export interface ParticleSpec {
   readonly kind: ParticleKind;
@@ -798,11 +773,7 @@ export type SessionStateName = SessionState;
 
 /** Why a session ended without completing. */
 export type AbandonReason =
-  | 'timeout'
-  | 'explicit_exit'
-  | 'consent_declined'
-  | 'crash_recovery'
-  | 'under_age';
+  'timeout' | 'explicit_exit' | 'consent_declined' | 'crash_recovery' | 'under_age';
 
 /** Events accepted by the session statechart. */
 export type SessionMachineEvent =
@@ -991,13 +962,7 @@ export interface WrapUpSignal {
 
 /** How a module ended (matches `module_end.ended_reason`). */
 export type ModuleEndedReason =
-  | 'completed'
-  | 'time_cap'
-  | 'walkaway'
-  | 'explicit_exit'
-  | 'withdrawn'
-  | 'error'
-  | 'skipped';
+  'completed' | 'time_cap' | 'walkaway' | 'explicit_exit' | 'withdrawn' | 'error' | 'skipped';
 
 /** Summary returned by {@link GameModule.run}. Contains counts only, never scores (ENG-11). */
 export interface ModuleResult {

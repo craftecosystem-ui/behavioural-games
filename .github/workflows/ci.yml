@@ -23,7 +23,7 @@ env:
   NEXT_TELEMETRY_DISABLED: "1"
   ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
   UV_FROZEN: "1"
-  PYTHON_VERSION: "3.14"
+  PYTHON_VERSION: "3.15"
 
 jobs:
   plan:
@@ -168,6 +168,10 @@ jobs:
       matrix:
         # Standalone uv projects (own pyproject + uv.lock, not root workspace members).
         project: [tools/audio-pipeline, tools/asr-bakeoff, frontend/packages/session-crypto/python]
+        include:
+          # onnxruntime (1.32.0) publishes no CPython 3.15 wheel yet, so the ASR bake-off stays on 3.14.
+          - project: tools/asr-bakeoff
+            python: "3.14"
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -179,7 +183,7 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           enable-cache: true
-          python-version: ${{ env.PYTHON_VERSION }}
+          python-version: ${{ matrix.python || env.PYTHON_VERSION }}
           cache-dependency-glob: |
             ${{ matrix.project }}/pyproject.toml
             ${{ matrix.project }}/uv.lock
@@ -401,7 +405,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4  # v2.0.2
         with:
-          tofu_version: 1.10.6
+          tofu_version: 1.13.11
           tofu_wrapper: false
       - name: Format
         run: tofu fmt -recursive -check -diff infra/tofu
@@ -421,7 +425,7 @@ jobs:
           shellcheck -x infra/ec2/*.sh
           sudo install -d -m 700 /etc/shriii && sudo touch /etc/shriii/api.env
           SITE_HOST=ci.example.invalid sudo -E docker compose -f infra/ec2/docker-compose.prod.yml --profile ops config --quiet
-          docker run --rm -e SITE_HOST=ci.example.invalid -v "$PWD/infra/ec2/Caddyfile:/etc/caddy/Caddyfile:ro"             caddy:2.10 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+          docker run --rm -e SITE_HOST=ci.example.invalid -v "$PWD/infra/ec2/Caddyfile:/etc/caddy/Caddyfile:ro"             caddy:2.11 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
       - name: Region policy (PLT-05 - India regions only)
         run: |
           found=$(grep -rhoE '\b(us|eu|ap|sa|ca|me|af|il|mx)-(north|south|east|west|central|northeast|southeast|gov-east|gov-west)-[0-9]\b' infra/tofu --include='*.tf' --include='*.tfvars*' | sort -u)

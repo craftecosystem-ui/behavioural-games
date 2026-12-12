@@ -135,6 +135,9 @@ function openOutboxSafely(
   }
 }
 
+// The synchronous safeStorage methods are deprecated in Electron 45 and removed in 46. The async
+// API reports availability differently on keyring-less Linux, so a move to it must keep existing
+// device KEKs readable under their stored protection label (see loadOrCreateKek).
 function secretStore(): SecretStore {
   if (!safeStorage.isEncryptionAvailable()) return plainFileStore;
   const backend =

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
-# SHRIII R psychometrics backend (plan VAL-01): R 4.6.1 (latest release) on a digest-pinned rocker image,
-# packages restored with renv from a dated Posit Package Manager snapshot (Ubuntu 24.04 binaries).
+# SHRIII R psychometrics backend (plan VAL-01): R 4.6.2 (latest release) on a digest-pinned rocker image,
+# packages restored with renv from a dated Posit Package Manager snapshot (Ubuntu 26.04 binaries).
 #
 # Build (the context is the R package directory, so the image never sees the rest of the monorepo):
 #   docker build -f infra/docker/r-psychometrics.Dockerfile -t shriii/r-psychometrics:0.1.0 stats/r-psychometrics
@@ -9,10 +9,10 @@
 # Run an analysis (JSON in / JSON out; the bridge mounts a work directory at /work):
 #   docker run --rm -v "$PWD/work:/work" shriii/r-psychometrics:0.1.0 run --request /work/req.json --response /work/resp.json
 
-FROM rocker/r-ver:4.6.1@sha256:bafb3b9a72791eeeb810f0bc0472e74c7f4939b20b46c96cb7ebc6838b6a25ef
+FROM rocker/r-ver:4.6.2@sha256:b344cf44c8cfb787d9e091cb88a9694fbc771e7600edaa7b545030babfc05bf3
 
-ARG PPM_SNAPSHOT=2026-10-15
-ARG PPM_CODENAME=noble
+ARG PPM_SNAPSHOT=2026-12-11
+ARG PPM_CODENAME=resolute
 
 LABEL org.opencontainers.image.title="shriii-r-psychometrics" \
       org.opencontainers.image.description="SHRIII shriiipsy R backend: lavaan/semTools invariance, mirt IRT/DIF, lordif, lme4/glmmTMB, cNORM/GAMLSS, irr, blavaan" \

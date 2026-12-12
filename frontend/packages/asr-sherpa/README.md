@@ -7,8 +7,8 @@ Touch always works without it.
 
 | npm package | What it is | Verdict |
 |---|---|---|
-| `sherpa-onnx-node` 1.13.8 | N-API addon. Prebuilt for win-x64, linux-x64/arm64 and macOS, with keyword spotting, Silero VAD and streaming ASR | **Used** (Node, Electron main or utility process). Loads on Node 24 / Windows 11, and the real-model smoke test passes. Keyword lists are passed in memory (`keywordsBuf`). There are no per-stream lists, so each session filters hits by vocabulary. |
-| `sherpa-onnx` 1.13.8 | WASM build (browser and Node) | Possible renderer-only fallback. Its KWS needs a custom WASM build with the model baked in, which is not adopted here. |
+| `sherpa-onnx-node` 2.0.4 | N-API addon. Prebuilt for win-x64/arm64, linux-x64/arm64 and macOS, with keyword spotting, Silero VAD and streaming ASR | **Used** (Node, Electron main or utility process). 1.13.8 loaded on Node 24 / Windows 11 and passed the real-model smoke test; 2.0.4 keeps the same JavaScript API and config keys, and the smoke test is to be re-run on it. Keyword lists are passed in memory (`keywordsBuf`). There are no per-stream lists, so each session filters hits by vocabulary. |
+| `sherpa-onnx` 2.0.4 | WASM build (browser and Node) | Possible renderer-only fallback. Its KWS needs a custom WASM build with the model baked in, which is not adopted here. |
 
 The addon also contains TTS classes. The adapter never imports them, and `test/audit.test.ts`
 enforces that, together with no storage, network sinks, MediaRecorder or top-k alternatives.

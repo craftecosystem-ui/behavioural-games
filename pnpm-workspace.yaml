@@ -12,17 +12,21 @@ overrides:
   "glob@>=9 <14.0.6": "14.0.9"
   "minimatch@>=4 <11.0.8": "11.0.12"
   "node-gyp@12": "13.2.0"
-  "tar@<8.0.2": "8.1.7"
+  "tar@<8.0.2": "8.1.8"
 minimumReleaseAgeExclude:
-  - "@turbo/darwin-64@2.11.10"
-  - "@turbo/darwin-arm64@2.11.10"
-  - "@turbo/linux-64@2.11.10"
-  - "@turbo/linux-arm64@2.11.10"
-  - "@turbo/windows-64@2.11.10"
-  - "@turbo/windows-arm64@2.11.10"
-  - turbo@2.11.10
-  - vite@8.3.5
-  - "@capacitor/cli@8.7.1"
+  - "tar@8.1.8"
+  - "@biomejs/biome@2.6.11"
+  - "@biomejs/cli-android-arm64@2.6.11"
+  - "@biomejs/cli-android-x64@2.6.11"
+  - "@biomejs/cli-darwin-arm64@2.6.11"
+  - "@biomejs/cli-darwin-x64@2.6.11"
+  - "@biomejs/cli-linux-arm64-musl@2.6.11"
+  - "@biomejs/cli-linux-arm64@2.6.11"
+  - "@biomejs/cli-linux-x64-musl@2.6.11"
+  - "@biomejs/cli-linux-x64@2.6.11"
+  - "@biomejs/cli-win32-arm64@2.6.11"
+  - "@biomejs/cli-win32-x64@2.6.11"
+  - lucide-react@1.91.0
 # Dependency build scripts are denied by default (pnpm 11+ supply-chain policy). Approve only what needs one:
 #   esbuild             postinstall verifies/links the platform binary used by Vite and the Electron main build.
 #   electron-winstaller install script only selects a 7-Zip binary for Squirrel.Windows installers; the kiosk

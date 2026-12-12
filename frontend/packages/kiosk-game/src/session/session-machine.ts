@@ -36,8 +36,7 @@ export type SessionEndReason =
 
 /** Internal events in addition to the public {@link SessionMachineEvent}s. */
 export type InternalSessionEvent =
-  | { readonly type: 'WIPE_DONE' }
-  | { readonly type: 'FAREWELL_DONE' };
+  { readonly type: 'WIPE_DONE' } | { readonly type: 'FAREWELL_DONE' };
 
 export type SessionEvent = SessionMachineEvent | InternalSessionEvent;
 

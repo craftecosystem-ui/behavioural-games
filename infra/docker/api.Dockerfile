@@ -9,7 +9,7 @@
 # python-slim with no compiler, runs as an unprivileged user and reads the canonical schemas, scoring
 # dictionary and content from /app (SHRIII_REPO_ROOT). Scientific thresholds stay in those YAML files.
 
-ARG PYTHON_VERSION=3.14
+ARG PYTHON_VERSION=3.15
 ARG UV_VERSION=0.13
 
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv

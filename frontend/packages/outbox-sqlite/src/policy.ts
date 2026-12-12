@@ -121,11 +121,7 @@ export function quotaSessions(policy: OutboxPolicy): number {
 }
 
 export type OutboxAlert =
-  | 'unsynced_age_exceeded'
-  | 'capacity_warning'
-  | 'capacity_full'
-  | 'disk_low'
-  | 'no_recipient_key';
+  'unsynced_age_exceeded' | 'capacity_warning' | 'capacity_full' | 'disk_low' | 'no_recipient_key';
 
 export interface OutboxHealth {
   readonly storedBytes: number;

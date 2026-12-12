@@ -5,7 +5,7 @@
   "description": "SHRIII unified web app (Next.js): /kiosk (mounts @shriii/kiosk-game), /research/*, /admin/*",
   "type": "module",
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "next dev --port 3000",
@@ -21,39 +21,39 @@
   "dependencies": {
     "@shriii/contracts": "workspace:*",
     "@shriii/kiosk-game": "workspace:*",
-    "@tanstack/react-query": "5.104.5",
+    "@tanstack/react-query": "5.108.7",
     "@tanstack/react-table": "9.3.1",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "echarts": "6.1.0",
-    "hyparquet": "1.31.5",
-    "hyparquet-compressors": "1.1.2",
-    "hyparquet-writer": "0.17.0",
-    "lucide-react": "1.60.0",
-    "next": "16.4.6",
+    "hyparquet": "1.35.1",
+    "hyparquet-compressors": "1.1.5",
+    "hyparquet-writer": "0.18.9",
+    "lucide-react": "1.91.0",
+    "next": "16.5.1",
     "next-themes": "0.4.6",
     "openapi-fetch": "0.17.0",
-    "radix-ui": "1.8.1",
+    "radix-ui": "1.8.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sonner": "2.0.8",
-    "tailwind-merge": "3.7.0"
+    "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
-    "@playwright/test": "1.64.1",
-    "@tailwindcss/postcss": "4.3.3",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/postcss": "4.3.5",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
-    "@types/node": "^24.19.2",
-    "@types/react": "19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.1.2",
-    "jsdom": "30.1.3",
-    "tailwindcss": "4.3.3",
+    "@vitejs/plugin-react": "6.3.1",
+    "jsdom": "31.2.0",
+    "tailwindcss": "4.3.5",
     "tw-animate-css": "1.4.0",
     "typescript": "7.0.2",
-    "vitest": "5.0.5",
+    "vitest": "5.1.2",
     "yaml": "2.9.1"
   }
 }

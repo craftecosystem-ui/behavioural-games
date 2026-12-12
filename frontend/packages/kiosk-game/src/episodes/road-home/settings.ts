@@ -42,11 +42,7 @@ const PATTERN_TYPES: ReadonlySet<string> = new Set<RoadHomeTrialType>([
 
 export type BlockedEventKind = 'fallen_tree' | 'flooded_river';
 export type OptionalKind =
-  | 'stranded_traveller'
-  | 'shrine_lamp'
-  | 'spilled_mangoes'
-  | 'thirsty_calf'
-  | 'fallen_signpost';
+  'stranded_traveller' | 'shrine_lamp' | 'spilled_mangoes' | 'thirsty_calf' | 'fallen_signpost';
 
 const BLOCKED_KINDS: ReadonlySet<string> = new Set<BlockedEventKind>([
   'fallen_tree',

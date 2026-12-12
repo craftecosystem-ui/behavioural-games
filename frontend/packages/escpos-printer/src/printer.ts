@@ -49,10 +49,7 @@ export interface ReportPrintRequest {
 }
 
 export type PrintFailure =
-  | PrintBlocker
-  | 'no_status'
-  | 'paper_out_during_print'
-  | 'transport_error';
+  PrintBlocker | 'no_status' | 'paper_out_during_print' | 'transport_error';
 
 export type PrintResult =
   | {

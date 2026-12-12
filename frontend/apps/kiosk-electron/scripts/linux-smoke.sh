@@ -1,6 +1,6 @@
 #!/bin/sh
 # Smoke-test the Linux build (release/linux-unpacked) in a clean Debian container under Xvfb.
-#   docker run --rm -v "$PWD:/app" node:24-trixie-slim sh /app/scripts/linux-smoke.sh
+#   docker run --rm -v "$PWD:/app" node:26-trixie-slim sh /app/scripts/linux-smoke.sh
 set -e
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq >/dev/null

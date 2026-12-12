@@ -6,9 +6,10 @@ capture"). It never runs at a public kiosk: the registry entry
 (`content/instruments/card-sort-criterion.yaml`) sets `public_kiosk_allowed: false`, and every
 record is sent with `site_mode: supervised`.
 
-Stack: Capacitor 8 + Vite + React 19 + TypeScript. Storage is SQLite on the tablet
-(`@capacitor-community/sqlite`) and IndexedDB in a browser build, which the tests and the
-Playwright smoke use.
+Stack: Capacitor 9 + Vite + React 19 + TypeScript. Storage is SQLite on the tablet
+(`@capacitor-community/sqlite` 8.x, which its maintainers state works with Capacitor 9) and
+IndexedDB in a browser build, which the tests and the Playwright smoke use. The tablet needs
+Android 8.0 (API level 26) or newer, the minimum Capacitor 9 supports.
 
 ## Administration flow
 
@@ -92,4 +93,11 @@ pnpm --filter @shriii/card-sort-app test:e2e   # Playwright smoke against vite p
 The Android project is generated in CI and not committed (`.github/workflows/card-sort-app.yml`
 runs `cap add android`, `scripts/prepare-android.mjs` for the camera permission and
 `allowBackup=false`, `cap sync`, then `./gradlew assembleDebug`). The workflow uploads an
-unsigned debug APK as an artifact.
+unsigned debug APK as an artifact. The Capacitor 9 CLI needs Node 24 or newer, and the generated
+project builds with Android Gradle Plugin 9.4.1, Gradle 9.8.2 and JDK 21 against API level 37.
+
+Capacitor 9's generated `MainActivity` draws the app edge to edge on every Android version, and
+its System Bars plugin then keeps the WebView clear of the status and navigation bars only while
+the page does not ask for `viewport-fit=cover`. `index.html` therefore leaves `viewport-fit`
+out: the test screens never pad for `env(safe-area-inset-*)`, so with `cover` the key cards and
+the hidden administrator corner would sit under the system bars.

@@ -85,15 +85,7 @@ export interface PlannedBlock {
 
 /** Module phases published for screenshots, bots and the dev overlay. */
 export type GamePhase =
-  | 'loading'
-  | 'intro'
-  | 'practice'
-  | 'main'
-  | 'pressure'
-  | 'shift'
-  | 'probe'
-  | 'outro'
-  | 'ended';
+  'loading' | 'intro' | 'practice' | 'main' | 'pressure' | 'shift' | 'probe' | 'outro' | 'ended';
 
 /** Narrowed module context used by kit helpers. */
 export type KitContext = ModuleContext;

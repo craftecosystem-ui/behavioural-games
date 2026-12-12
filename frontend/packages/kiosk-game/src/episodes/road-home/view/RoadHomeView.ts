@@ -42,13 +42,7 @@ import { SkyLayer } from './sky.ts';
 import { CrossingPiece, FodderStop, HillPiece, HomePiece } from './stops.ts';
 
 type Piece =
-  | ForkPiece
-  | RoadsidePiece
-  | FodderStop
-  | HillPiece
-  | CrossingPiece
-  | HomePiece
-  | FairPiece;
+  ForkPiece | RoadsidePiece | FodderStop | HillPiece | CrossingPiece | HomePiece | FairPiece;
 
 const sleep = (ms: number, signal?: AbortSignal): Promise<void> =>
   new Promise((resolve) => {

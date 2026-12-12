@@ -12,13 +12,7 @@ import { cn } from '@/lib/utils';
 
 /** Status tones: reserved colours, always paired with an icon and a label (never colour alone). */
 export type StatusTone =
-  | 'good'
-  | 'warning'
-  | 'serious'
-  | 'critical'
-  | 'neutral'
-  | 'info'
-  | 'locked';
+  'good' | 'warning' | 'serious' | 'critical' | 'neutral' | 'info' | 'locked';
 
 const TONE: Record<StatusTone, { icon: LucideIcon; className: string }> = {
   good: { icon: CheckCircle2Icon, className: 'text-success border-success/30 bg-success/10' },

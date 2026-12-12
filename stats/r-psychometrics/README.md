@@ -46,11 +46,11 @@ the request file's directory. A failed analysis or a malformed request still pro
 
 ## Reproducible environment
 
-- `renv.lock` pins every package to the Posit Package Manager snapshot **2026-10-15** (R 4.6.1).
+- `renv.lock` pins every package to the Posit Package Manager snapshot **2026-12-11** (R 4.6.2).
   Regenerate it with `tools/update-lock.sh`, which runs inside the pinned base image.
 - `tools/system-deps.txt` lists the Ubuntu runtime libraries the binary packages need.
-- The image `infra/docker/r-psychometrics.Dockerfile` starts from `rocker/r-ver:4.6.1@sha256:…`
-  (digest-pinned). It runs `renv::restore()` from the snapshot's Ubuntu 24.04 binaries, checks every
+- The image `infra/docker/r-psychometrics.Dockerfile` starts from `rocker/r-ver:4.6.2@sha256:…`
+  (digest-pinned). It runs `renv::restore()` from the snapshot's Ubuntu 26.04 binaries, checks every
   locked version and sets single-threaded BLAS/OpenMP for deterministic numerics.
 
 ```sh

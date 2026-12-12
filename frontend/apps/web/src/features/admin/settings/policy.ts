@@ -35,12 +35,7 @@ export interface PolicyField {
 }
 
 export type PolicyValue =
-  | string
-  | number
-  | boolean
-  | readonly string[]
-  | Readonly<Record<string, number>>
-  | null;
+  string | number | boolean | readonly string[] | Readonly<Record<string, number>> | null;
 export type PolicyValues = Readonly<Record<string, PolicyValue>>;
 
 export const POLICY_FIELDS: readonly PolicyField[] = [
@@ -410,11 +405,7 @@ export async function propose(
 }
 
 export type ApprovalRefusal =
-  | 'not_proposed'
-  | 'own_proposal'
-  | 'already_approved'
-  | 'hash_mismatch'
-  | 'invalid';
+  'not_proposed' | 'own_proposal' | 'already_approved' | 'hash_mismatch' | 'invalid';
 
 /**
  * Record an approval by `actor`. Two people are needed: the proposer plus a different approver.

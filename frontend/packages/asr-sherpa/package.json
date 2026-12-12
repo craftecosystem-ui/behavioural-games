@@ -31,12 +31,12 @@
     "@shriii/kiosk-game": "workspace:*"
   },
   "optionalDependencies": {
-    "sherpa-onnx-node": "1.13.8"
+    "sherpa-onnx-node": "2.0.4"
   },
   "devDependencies": {
     "@shriii/kiosk-game": "workspace:*",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.12",
     "typescript": "7.0.2",
-    "vitest": "5.0.5"
+    "vitest": "5.1.2"
   }
 }

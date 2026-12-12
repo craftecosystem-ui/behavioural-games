@@ -11,7 +11,7 @@
 # /readyz rewrites) is a build argument as well as a runtime variable. NEXT_PUBLIC_* values are inlined into
 # the client bundle at build time.
 
-ARG NODE_VERSION=24
+ARG NODE_VERSION=26
 
 # ---------------------------------------------------------------------------------------------- build
 FROM node:${NODE_VERSION}-trixie-slim AS build
@@ -22,7 +22,8 @@ ENV PNPM_HOME=/pnpm \
     ELECTRON_SKIP_BINARY_DOWNLOAD=1 \
     TURBO_TELEMETRY_DISABLED=1 \
     NEXT_TELEMETRY_DISABLED=1
-RUN corepack enable
+# Node 25 and later no longer ship Corepack, so it is installed from npm; it reads the pnpm pin from packageManager.
+RUN npm install --global corepack@0.37.0 && corepack enable
 WORKDIR /repo
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./

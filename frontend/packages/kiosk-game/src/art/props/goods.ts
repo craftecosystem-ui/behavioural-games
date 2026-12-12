@@ -11,13 +11,7 @@ import { MELA } from '../palettes.ts';
 import { ArtRandom } from '../rand.ts';
 
 export type GoodsKind =
-  | 'onion'
-  | 'tomato'
-  | 'mango'
-  | 'rice_sack'
-  | 'bangles'
-  | 'clay_pot'
-  | 'coin';
+  'onion' | 'tomato' | 'mango' | 'rice_sack' | 'bangles' | 'clay_pot' | 'coin';
 
 export const GOODS_KINDS: readonly GoodsKind[] = [
   'onion',

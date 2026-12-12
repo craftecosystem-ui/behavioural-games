@@ -5,7 +5,7 @@ kiosk-game `Outbox` contract (`frontend/packages/kiosk-game/src/core/contracts.t
 `KioskOutbox` surface, so the kiosk-game logger, crash recovery and uploader run on it unchanged
 (see `test/kiosk-game-compat.test.ts`).
 
-**Driver:** Node's built-in `node:sqlite` (Node 24 / Electron 44 ship SQLite 3.53), so there is
+**Driver:** Node's built-in `node:sqlite` (Node 24 / Electron 45 ship SQLite 3.53), so there is
 no native addon to rebuild per Electron ABI. `better-sqlite3` fits the same `SqlDatabase` seam if it
 is ever needed.
 

@@ -7,8 +7,8 @@
 # The `dist` stage can also be used to extract the static bundle:
 #   docker build -f infra/docker/kiosk.Dockerfile --target dist --output type=local,dest=out .
 
-ARG NODE_VERSION=24
-ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.29-alpine
+ARG NODE_VERSION=26
+ARG NGINX_IMAGE=nginxinc/nginx-unprivileged:1.31-alpine
 
 # ---------------------------------------------------------------------------------------------- build
 FROM node:${NODE_VERSION}-trixie-slim AS build
@@ -18,7 +18,8 @@ ENV PNPM_HOME=/pnpm \
     ELECTRON_SKIP_BINARY_DOWNLOAD=1 \
     TURBO_TELEMETRY_DISABLED=1 \
     NEXT_TELEMETRY_DISABLED=1
-RUN corepack enable
+# Node 25 and later no longer ship Corepack, so it is installed from npm; it reads the pnpm pin from packageManager.
+RUN npm install --global corepack@0.37.0 && corepack enable
 WORKDIR /repo
 
 # 1) Fetch the locked dependency set (cached until the lockfile changes).

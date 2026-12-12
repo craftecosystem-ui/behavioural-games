@@ -123,7 +123,7 @@ export function drawHeadFront(g: Graphics, a: Appearance, d: RigDims, theta: num
   const s = Math.sin(theta);
   const hair = a.hair;
   const parting = a.feminine;
-  const X = (x: number): number => hx(x, theta);
+  const xAt = (x: number): number => hx(x, theta);
 
   switch (a.hairStyle) {
     case 'bun':
@@ -140,26 +140,26 @@ export function drawHeadFront(g: Graphics, a: Appearance, d: RigDims, theta: num
         break;
       }
       const low = a.hairStyle === 'bob' ? 18 : 2;
-      g.moveTo(X(-41), cy + low)
-        .bezierCurveTo(X(-46), cy - 40, X(-20), cy - 52, X(0), cy - 50)
-        .bezierCurveTo(X(20), cy - 52, X(46), cy - 40, X(41), cy + low)
-        .quadraticCurveTo(X(38), cy - 18, X(parting ? 24 : 30), cy - 26)
+      g.moveTo(xAt(-41), cy + low)
+        .bezierCurveTo(xAt(-46), cy - 40, xAt(-20), cy - 52, xAt(0), cy - 50)
+        .bezierCurveTo(xAt(20), cy - 52, xAt(46), cy - 40, xAt(41), cy + low)
+        .quadraticCurveTo(xAt(38), cy - 18, xAt(parting ? 24 : 30), cy - 26)
         .quadraticCurveTo(
-          X(parting ? 10 : 6),
+          xAt(parting ? 10 : 6),
           cy - 34,
-          X(parting ? 0 : -18),
+          xAt(parting ? 0 : -18),
           cy - (parting ? 36 : 30),
         )
-        .quadraticCurveTo(X(parting ? -10 : -30), cy - 34, X(-26), cy - 26)
-        .quadraticCurveTo(X(-38), cy - 18, X(-41), cy + low)
+        .quadraticCurveTo(xAt(parting ? -10 : -30), cy - 34, xAt(-26), cy - 26)
+        .quadraticCurveTo(xAt(-38), cy - 18, xAt(-41), cy + low)
         .closePath()
         .fill(hair);
-      g.moveTo(X(-26), cy - 40)
-        .quadraticCurveTo(X(-10), cy - 50, X(6), cy - 48)
+      g.moveTo(xAt(-26), cy - 40)
+        .quadraticCurveTo(xAt(-10), cy - 50, xAt(6), cy - 48)
         .stroke({ width: 3, color: lighten(hair, 0.3), alpha: 0.4 });
       if (parting && a.bindi && wrapX(0, 42, 42, theta).facing > 0.2)
-        g.moveTo(X(0), cy - 36)
-          .lineTo(X(0), cy - 48)
+        g.moveTo(xAt(0), cy - 36)
+          .lineTo(xAt(0), cy - 48)
           .stroke({ width: 2, color: MELA.vermilion, alpha: 0.85 });
       if (s > 0.2) backOfHead(g, a, cy, theta, a.hairStyle === 'bob' ? cy + 30 : cy + 14);
       break;
@@ -169,9 +169,9 @@ export function drawHeadFront(g: Graphics, a: Appearance, d: RigDims, theta: num
       for (const sx of [-1, 1]) {
         if (s > 0.2) continue;
         if (wrapX(sx * 38, 42, 42, theta).facing < -0.2) continue;
-        g.moveTo(X(sx * 41), cy + 2)
-          .quadraticCurveTo(X(sx * 46), cy - 24, X(sx * 30), cy - 34)
-          .quadraticCurveTo(X(sx * 36), cy - 14, X(sx * 36), cy + 4)
+        g.moveTo(xAt(sx * 41), cy + 2)
+          .quadraticCurveTo(xAt(sx * 46), cy - 24, xAt(sx * 30), cy - 34)
+          .quadraticCurveTo(xAt(sx * 36), cy - 14, xAt(sx * 36), cy + 4)
           .closePath()
           .fill(hair);
       }
@@ -200,23 +200,23 @@ export function drawHeadFront(g: Graphics, a: Appearance, d: RigDims, theta: num
       ]);
       g.moveTo(-44, cy - 14)
         .bezierCurveTo(-52, cy - 62, 52, cy - 62, 44, cy - 14)
-        .quadraticCurveTo(X(0), cy - 30 + 8 * s, -44, cy - 14)
+        .quadraticCurveTo(xAt(0), cy - 30 + 8 * s, -44, cy - 14)
         .fill(fill);
       // Wrapped folds: towards profile the wrapped points crowd the front edge, where the dome is low,
       // so the folds flatten (fy) and their bow is pulled in, or they bulge out as a ghost crest.
-      const cxIn = X(0) * (1 - 0.45 * s);
+      const cxIn = xAt(0) * (1 - 0.45 * s);
       const fy = 1 - 0.5 * s;
       for (let k = 0; k < 4; k++) {
         const y = cy - 18 - k * 9 * fy;
-        g.moveTo(X(-42 + k * 4), y)
-          .quadraticCurveTo(cxIn, y - (22 - 12 * s), X(42 - k * 4), y)
+        g.moveTo(xAt(-42 + k * 4), y)
+          .quadraticCurveTo(cxIn, y - (22 - 12 * s), xAt(42 - k * 4), y)
           .stroke({ width: 2.2, color: darken(hw, 0.25), alpha: 0.7 });
       }
-      g.moveTo(X(-30), cy - 30 * fy - 6 * s)
-        .quadraticCurveTo(cxIn, cy - 66 * fy - 6 * s, X(30), cy - 44 * fy - 6 * s)
+      g.moveTo(xAt(-30), cy - 30 * fy - 6 * s)
+        .quadraticCurveTo(cxIn, cy - 66 * fy - 6 * s, xAt(30), cy - 44 * fy - 6 * s)
         .stroke({ width: 5, color: lighten(hw, 0.25), alpha: 0.6 });
       if (s < 0.85 && wrapX(40, 42, 42, theta).facing > -0.3)
-        g.ellipse(X(46), cy - 10, 7, 16).fill(darken(hw, 0.1));
+        g.ellipse(xAt(46), cy - 10, 7, 16).fill(darken(hw, 0.1));
       if (s > 0.85) g.ellipse(-44, cy - 20, 8, 13).fill(darken(hw, 0.12));
       break;
     }
@@ -224,19 +224,19 @@ export function drawHeadFront(g: Graphics, a: Appearance, d: RigDims, theta: num
       g.moveTo(-43, cy - 10)
         .bezierCurveTo(-48, cy - 50, -20, cy - 70, 0, cy - 72)
         .bezierCurveTo(20, cy - 70, 48, cy - 50, 43, cy - 10)
-        .quadraticCurveTo(X(0), cy - 26 + 8 * s, -43, cy - 10)
+        .quadraticCurveTo(xAt(0), cy - 26 + 8 * s, -43, cy - 10)
         .fill(
           vgrad([
             [0, lighten(hw, 0.12)],
             [1, darken(hw, 0.15)],
           ]),
         );
-      const fx = X(0);
-      g.moveTo(X(-38), cy - 16)
-        .quadraticCurveTo(X(-6), cy - 40, fx + 10 * (1 - s), cy - 70)
+      const fx = xAt(0);
+      g.moveTo(xAt(-38), cy - 16)
+        .quadraticCurveTo(xAt(-6), cy - 40, fx + 10 * (1 - s), cy - 70)
         .stroke({ width: 2.5, color: darken(hw, 0.3), alpha: 0.7 });
-      g.moveTo(X(38), cy - 16)
-        .quadraticCurveTo(X(6), cy - 40, fx - 10 * (1 - s), cy - 70)
+      g.moveTo(xAt(38), cy - 16)
+        .quadraticCurveTo(xAt(6), cy - 40, fx - 10 * (1 - s), cy - 70)
         .stroke({ width: 2.5, color: darken(hw, 0.3), alpha: 0.7 });
       if (s > 0.2)
         for (let k = 0; k < 3; k++)
@@ -254,7 +254,7 @@ export function drawHeadFront(g: Graphics, a: Appearance, d: RigDims, theta: num
         .quadraticCurveTo(0, cy - 60, 30, cy - 44)
         .stroke({ width: 3, color: lighten(hw, 0.2), alpha: 0.4 });
       // Peak points forward: wide in front view, a visor in profile.
-      const cx = X(0) + 14 * s;
+      const cx = xAt(0) + 14 * s;
       g.ellipse(cx, cy - 18, 46 - 18 * s, 9 - 2 * s).fill(darken(hw, 0.2));
       g.circle(-6 * s, cy - 56, 3).fill(darken(hw, 0.25));
       break;
@@ -303,14 +303,14 @@ export function drawHeadFront(g: Graphics, a: Appearance, d: RigDims, theta: num
           .stroke({ width: 3, color: a.upperTrim });
         break;
       }
-      g.moveTo(X(-46) - 8 * s, cy + 30)
-        .quadraticCurveTo(X(-50) - 8 * s, cy - 46, X(0) - 4 * s, cy - 52)
-        .quadraticCurveTo(X(50), cy - 46, X(46), cy + 30)
-        .quadraticCurveTo(X(38), cy - 30, X(0), cy - 34)
-        .quadraticCurveTo(X(-38), cy - 30, X(-46) - 8 * s, cy + 30)
+      g.moveTo(xAt(-46) - 8 * s, cy + 30)
+        .quadraticCurveTo(xAt(-50) - 8 * s, cy - 46, xAt(0) - 4 * s, cy - 52)
+        .quadraticCurveTo(xAt(50), cy - 46, xAt(46), cy + 30)
+        .quadraticCurveTo(xAt(38), cy - 30, xAt(0), cy - 34)
+        .quadraticCurveTo(xAt(-38), cy - 30, xAt(-46) - 8 * s, cy + 30)
         .fill(hw);
-      g.moveTo(X(-40), cy - 30)
-        .quadraticCurveTo(X(0), cy - 44, X(40), cy - 30)
+      g.moveTo(xAt(-40), cy - 30)
+        .quadraticCurveTo(xAt(0), cy - 44, xAt(40), cy - 30)
         .stroke({ width: 3, color: a.upperTrim });
       break;
     case 'none':

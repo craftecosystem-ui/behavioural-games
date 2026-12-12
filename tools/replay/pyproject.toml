@@ -7,14 +7,14 @@ dependencies = [
   "shriii-contracts",
   "shriii-scoring",
   "shriii-simulator",
-  "jsonschema>=4.25",
+  "jsonschema>=4.26.0",
 ]
 
 [project.scripts]
 shriii-replay = "shriii_replay.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.13,<0.14"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]

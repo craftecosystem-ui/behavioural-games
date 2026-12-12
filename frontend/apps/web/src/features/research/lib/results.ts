@@ -208,10 +208,7 @@ export interface MtmmMatrix {
 }
 
 export type MtmmCellKind =
-  | 'reliability'
-  | 'validity'
-  | 'heterotrait_monomethod'
-  | 'heterotrait_heteromethod';
+  'reliability' | 'validity' | 'heterotrait_monomethod' | 'heterotrait_heteromethod';
 
 /** The Campbell–Fiske block a cell belongs to. */
 export function mtmmCellKind(matrix: MtmmMatrix, i: number, j: number): MtmmCellKind {

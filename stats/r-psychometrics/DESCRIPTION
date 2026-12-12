@@ -41,4 +41,4 @@ Suggests:
     testthat (>= 3.0.0),
     withr
 Config/testthat/edition: 3
-Config/shriii/ppm_snapshot: 2026-10-15
+Config/shriii/ppm_snapshot: 2026-12-11

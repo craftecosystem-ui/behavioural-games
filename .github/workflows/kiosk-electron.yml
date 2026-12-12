@@ -34,7 +34,7 @@ env:
   TURBO_TELEMETRY_DISABLED: "1"
   # No signing material in CI: never look for a code-signing identity.
   CSC_IDENTITY_AUTO_DISCOVERY: "false"
-  PYTHON_VERSION: "3.14"
+  PYTHON_VERSION: "3.15"
 
 jobs:
   electron:

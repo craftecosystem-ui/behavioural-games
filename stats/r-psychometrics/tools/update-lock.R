@@ -1,7 +1,7 @@
 # Regenerate renv.lock for shriiipsy from the pinned Posit Package Manager snapshot.
 # Run inside the pinned base image (tools/update-lock.sh); never against a developer's own R library.
-snapshot <- Sys.getenv("SHRIII_PPM_SNAPSHOT", "2026-10-15")
-codename <- Sys.getenv("SHRIII_PPM_CODENAME", "noble")
+snapshot <- Sys.getenv("SHRIII_PPM_SNAPSHOT", "2026-12-11")
+codename <- Sys.getenv("SHRIII_PPM_CODENAME", "resolute")
 binary <- sprintf("https://packagemanager.posit.co/cran/__linux__/%s/%s", codename, snapshot)
 source_repo <- sprintf("https://packagemanager.posit.co/cran/%s", snapshot)
 options(repos = c(CRAN = binary), Ncpus = max(1L, parallel::detectCores() - 1L))

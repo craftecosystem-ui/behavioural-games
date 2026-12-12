@@ -47,7 +47,7 @@ psychometric criterion battery before anything is reported to a player, and unti
 | Kiosk game: attract, language, spoken consent, picture bands, warm-up, Pathway A or B, report, survey, farewell | Players aged 18+ | `frontend/packages/kiosk-game`, shells in `frontend/apps/kiosk` (Vite) and `frontend/apps/kiosk-electron` |
 | Research console: studies, participants, instruments and administration, imports, analytics, traits, models, validation workbench, reports | Researchers, administrators, analysts | `frontend/apps/web` at `/research/*` |
 | Admin console: kiosks and signed remote commands, users and grants, content and ITC sign-off, audio takes, game drafts, retention and legal holds, policy signing | Administrators | `frontend/apps/web` at `/admin/*` |
-| Criterion card sort on a tablet (supervised sites only) | Trained administrators | `frontend/apps/card-sort-app` (Capacitor 8) |
+| Criterion card sort on a tablet (supervised sites only) | Trained administrators | `frontend/apps/card-sort-app` (Capacitor 9) |
 | API and job worker: ingestion, consent, linkage, studies, devices, gates, release packs, erasure | Kiosks and the consoles | `backend/api` |
 | Scoring, validation, simulation, R psychometrics, reports, pre-registration | The measurement team | `stats/` |
 
@@ -200,12 +200,12 @@ Deployment, operations and secrets: [`docs/deploy/aws-ec2.md`](docs/deploy/aws-e
 
 | Layer | Stack |
 |---|---|
-| Kiosk | React 19, PixiJS 8, GSAP 3, XState 5, Vite 8; Electron 44 with a `node:sqlite` outbox and per-session HPKE sealing; ESC/POS printing; sherpa-onnx keyword spotting (opt-in) |
+| Kiosk | React 19, PixiJS 8, GSAP 3, XState 5, Vite 8; Electron 45 with a `node:sqlite` outbox and per-session HPKE sealing; ESC/POS printing; sherpa-onnx keyword spotting (opt-in) |
 | Console | Next.js 16, Tailwind 4, ECharts 6, the island nav and tokens of the field-repo frontend rules |
 | Backend | FastAPI, Pydantic 2, SQLAlchemy 2, Alembic, psycopg 3; a Postgres job queue (`FOR UPDATE SKIP LOCKED`) |
 | Science | numpy, scipy, statsmodels, pingouin, semopy, scikit-learn; R `shriiipsy` (lavaan, mirt, lordif, lme4, cNORM, GAMLSS) |
 | Contracts | JSON Schema 2020-12 with generated TypeScript and Ajv validators, and generated Pydantic models |
-| Toolchain | Node 24, pnpm 12, Turborepo, Biome 2.5, TypeScript 7; Python 3.14 with uv, ruff and mypy |
+| Toolchain | Node 26, pnpm 12, Turborepo, Biome 2.6, TypeScript 7; Python 3.15 with uv, ruff and mypy |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme-kit/assets/divider-dark.svg">
@@ -214,8 +214,9 @@ Deployment, operations and secrets: [`docs/deploy/aws-ec2.md`](docs/deploy/aws-e
 
 ## <img src="docs/readme-kit/assets/icons/terminal.svg" width="32" align="top" alt="">&nbsp; Quick start
 
-You need Node 24 and pnpm 12 (`corepack enable`), Python 3.13+ with [uv](https://docs.astral.sh/uv/) (CI and the
-images use 3.14; `uv python pin 3.14` matches them), and PostgreSQL 18 for the API and the database suites.
+You need Node 26 and pnpm 12 (`npm install --global corepack && corepack enable`: Node 25 and later no longer ship
+Corepack), Python 3.13+ with [uv](https://docs.astral.sh/uv/) (CI and the images use 3.15; `uv python pin 3.15`
+matches them), and PostgreSQL 18 for the API and the database suites.
 
 1. Install both workspaces.
 

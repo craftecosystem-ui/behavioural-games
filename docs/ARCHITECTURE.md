@@ -155,7 +155,7 @@ The root holds only files that a tool insists on finding there:
 | `package.json` | pnpm workspace root; also carries the Node pin (`engines.node`, read by `actions/setup-node` via `node-version-file: package.json`) and the pnpm pin (`packageManager`, read by corepack and `pnpm/action-setup`) |
 | `pnpm-workspace.yaml`, `pnpm-lock.yaml` | pnpm only looks for them next to the workspace root |
 | `turbo.json` | Turborepo requires the root config |
-| `biome.json` | Biome 2.5 discovers its config by walking up for `biome.json`/`biome.jsonc`/`.biome.json(c)` only (no `.config/` lookup). `frontend/apps/web/biome.json` extends it with `"extends": "//"`, and the per-package `biome check .` scripts and editor plugins rely on that discovery, so `--config-path` from `config/` is not a workable substitute |
+| `biome.json` | Biome 2.6 discovers its config by walking up for `biome.json`/`biome.jsonc`/`.biome.json(c)` only (no `.config/` lookup). `frontend/apps/web/biome.json` extends it with `"extends": "//"`, and the per-package `biome check .` scripts and editor plugins rely on that discovery, so `--config-path` from `config/` is not a workable substitute |
 | `pyproject.toml`, `uv.lock` | uv workspace root; also holds the ruff, mypy and pytest settings and the Python floor (`requires-python`) |
 | `.gitignore`, `.gitattributes` | git reads them from the root (`.gitattributes` enforces LF endings) |
 | `README.md` | Rendered by GitHub |
@@ -166,9 +166,10 @@ Everything else lives below the root:
 - `config/tsconfig.base.json`: the shared compiler options. Every package `tsconfig.json` extends it by
   relative path, and `turbo.json` lists it under `globalDependencies`.
 - Version pins: Node in `package.json` `engines`, pnpm in `packageManager`, Python as `requires-python`
-  (floor 3.13) plus `PYTHON_VERSION: "3.14"` in the workflows and `ARG PYTHON_VERSION=3.14` in the API image.
-  There is no `.nvmrc` or `.python-version`. Developers who want uv to use exactly 3.14 locally run
-  `uv python pin 3.14`; the file it writes is gitignored.
+  (floor 3.13) plus `PYTHON_VERSION: "3.15"` in the workflows and `ARG PYTHON_VERSION=3.15` in the API image
+  (the ASR bake-off alone stays on 3.14 in CI until onnxruntime publishes a 3.15 wheel).
+  There is no `.nvmrc` or `.python-version`. Developers who want uv to use exactly 3.15 locally run
+  `uv python pin 3.15`; the file it writes is gitignored.
 - `.editorconfig` was dropped. Formatting is enforced by tools rather than editor hints: Biome formats
   JS/TS/JSON/CSS (2-space, LF, width 100), `ruff format` formats Python (4-space, width 120), and
   `.gitattributes` normalises line endings for every text file.

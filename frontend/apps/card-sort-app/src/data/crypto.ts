@@ -1,4 +1,4 @@
-/** Small Web Crypto helpers (available in the Android WebView secure context, browsers and Node 24). */
+/** Small Web Crypto helpers (available in the Android WebView secure context, browsers and Node 26). */
 
 /** JSON with object keys sorted recursively, so hashes do not depend on insertion order. */
 export function canonicalJson(value: unknown): string {

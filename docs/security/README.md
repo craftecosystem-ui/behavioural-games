@@ -60,7 +60,7 @@ pie showData
 
 ## Re-running the scans
 
-From the repository root (Windows or Linux, Python 3.13+, Node 24, pnpm 12):
+From the repository root (Windows or Linux, Python 3.13+, Node 26, pnpm 12):
 
 ```bash
 # Python dependencies (wave-1 workspace, without the load-test tools)

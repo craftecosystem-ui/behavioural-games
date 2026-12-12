@@ -5,17 +5,17 @@ description = "Synthetic players with known latent trait parameters for paramete
 requires-python = ">=3.13"
 dependencies = [
   "shriii-contracts",
-  "pyyaml>=6",
+  "pyyaml>=6.0.4",
   "shriii-validation",
   "shriii-scoring",
-  "numpy>=2.3",
-  "scipy>=1.16",
-  "polars>=1.30",
-  "pandas>=2.3",
+  "numpy>=2.5.5",
+  "scipy>=1.18.1",
+  "polars>=2.2.0",
+  "pandas>=3.1.2",
 ]
 
 [build-system]
-requires = ["uv_build>=0.13,<0.14"]
+requires = ["uv_build>=0.13.15,<0.14"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
