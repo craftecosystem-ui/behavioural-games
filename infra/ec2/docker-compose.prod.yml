@@ -12,7 +12,7 @@
 # Run only through infra/ec2/deploy.sh, which renders the two env files first:
 #   /etc/shriii/api.env     secrets from SSM /shriii/prod/* (root-only, 0600, never in git or images)
 #   /etc/shriii/deploy.env  SITE_HOST, IMAGE_TAG, optional IMAGE_REGISTRY (non-secret; default: the ECR mirror,
-#                           ghcr.io/cxacraftecosystem-ui once the GHCR packages are public)
+#                           ghcr.io/craftecosystem-ui once the GHCR packages are public)
 #
 #   docker compose --env-file /etc/shriii/deploy.env -f infra/ec2/docker-compose.prod.yml up -d
 name: shriii

@@ -7,7 +7,7 @@ export DEBIAN_FRONTEND=noninteractive
 
 SITE_HOST="__SITE_HOST__"
 GIT_REF="__GIT_REF__"
-REPO=https://github.com/cxacraftecosystem-ui/behavioural-games.git
+REPO=https://github.com/craftecosystem-ui/behavioural-games.git
 
 apt-get update -y
 apt-get install -y ca-certificates curl git unzip jq
