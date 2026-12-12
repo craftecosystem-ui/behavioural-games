@@ -43,7 +43,7 @@ flowchart LR
 | Security group | `shriii-backend`: 80/443 TCP and 443 UDP from `0.0.0.0/0` and `::/0`; 22 from the operator IP only |
 | IAM | role and instance profile `shriii-backend-ec2`: `ssm:GetParameter(s)`/`GetParametersByPath` on `/shriii/prod/*`, `kms:Decrypt` on the `aws/ssm` key via SSM only, `AmazonSSMManagedInstanceCore`, ECR pull on the two backend repositories |
 | Key pair | `shriii-backend` (ed25519); private key only on the operator machine at `~/.ssh/shriii-backend.pem` |
-| Images | `ghcr.io/cxacraftecosystem-ui/behavioural-games-api` and `-worker` (private until made public in the GitHub UI), mirrored to `626159998512.dkr.ecr.ap-south-1.amazonaws.com/shriii/behavioural-games-api` and `-worker`; tags `<commit sha>` and `latest` |
+| Images | `ghcr.io/craftecosystem-ui/behavioural-games-api` and `-worker` (private until made public in the GitHub UI), mirrored to `626159998512.dkr.ecr.ap-south-1.amazonaws.com/shriii/behavioural-games-api` and `-worker`; tags `<commit sha>` and `latest` |
 | CI to AWS | GitHub OIDC provider + role `shriii-gha-ecr-push` (trusts only `refs/heads/main` of this repository; push to the two ECR repositories only). No AWS keys in GitHub. |
 | Files on the host | `/opt/shriii/src` (shallow checkout; only `infra/ec2` is used), `/etc/shriii/deploy.env` (`SITE_HOST`, `IMAGE_TAG`), `/etc/shriii/api.env` (secrets, root 0600) |
 | Tags | every AWS resource carries `Project=shriii-kiosk-games` |
@@ -365,7 +365,7 @@ run "/opt/shriii/src/infra/ec2/create-admin.sh admin"
 `infra/ec2/provision-ecr.sh` creates the ECR repositories, the GitHub OIDC provider, the push role and the
 instance role's pull policy. GHCR packages under a personal account start private, and their visibility can only
 be changed in the GitHub UI (package settings, Change visibility), which is why the instance pulls from ECR. To
-pull from GHCR instead once the packages are public, add `IMAGE_REGISTRY=ghcr.io/cxacraftecosystem-ui` to
+pull from GHCR instead once the packages are public, add `IMAGE_REGISTRY=ghcr.io/craftecosystem-ui` to
 `/etc/shriii/deploy.env`.
 
 ## Costs (ap-south-1, on-demand, approximate)

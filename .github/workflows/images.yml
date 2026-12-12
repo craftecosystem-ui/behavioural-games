@@ -1,7 +1,7 @@
 # Backend container images -> GHCR (the EC2 deployment pulls these; see docs/deploy/aws-ec2.md).
 #
-#   ghcr.io/cxacraftecosystem-ui/behavioural-games-api:<sha>|latest     (infra/docker/api.Dockerfile, target api)
-#   ghcr.io/cxacraftecosystem-ui/behavioural-games-worker:<sha>|latest  (infra/docker/api.Dockerfile, target worker)
+#   ghcr.io/craftecosystem-ui/behavioural-games-api:<sha>|latest     (infra/docker/api.Dockerfile, target api)
+#   ghcr.io/craftecosystem-ui/behavioural-games-worker:<sha>|latest  (infra/docker/api.Dockerfile, target worker)
 #
 # and mirrored to ECR (the EC2 instance pulls from there with its instance role, because GHCR packages under a
 # personal account start private):
@@ -36,7 +36,7 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_PREFIX: ghcr.io/cxacraftecosystem-ui/behavioural-games
+  IMAGE_PREFIX: ghcr.io/craftecosystem-ui/behavioural-games
   AWS_REGION: ap-south-1
   ECR_REGISTRY: 626159998512.dkr.ecr.ap-south-1.amazonaws.com
   ECR_PUSH_ROLE: arn:aws:iam::626159998512:role/shriii-gha-ecr-push

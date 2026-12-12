@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/Console-Next.js_16-1E1B2E?style=for-the-badge&labelColor=762CB1" alt="Console: Next.js 16">
   <img src="https://img.shields.io/badge/API-FastAPI-1E1B2E?style=for-the-badge&labelColor=762CB1" alt="API: FastAPI">
   <img src="https://img.shields.io/badge/Stats-Python_%2B_R-1E1B2E?style=for-the-badge&labelColor=762CB1" alt="Stats: Python and R">
-  <a href="https://github.com/cxacraftecosystem-ui/behavioural-games/actions/workflows/ci.yml"><img src="https://github.com/cxacraftecosystem-ui/behavioural-games/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="https://github.com/craftecosystem-ui/behavioural-games/actions/workflows/ci.yml"><img src="https://github.com/craftecosystem-ui/behavioural-games/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
 </p>
 
 SHRIII Kiosk Behavioural Games is a research-grade behavioural assessment system for public kiosks in India.

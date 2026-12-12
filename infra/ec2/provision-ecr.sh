@@ -9,7 +9,7 @@
 #   ECR repositories shriii/behavioural-games-api and -worker (scan on push, AES256, keep the newest 30 images)
 #   IAM OIDC provider token.actions.githubusercontent.com (if missing)
 #   IAM role shriii-gha-ecr-push: assumable only by workflows on refs/heads/main of
-#     cxacraftecosystem-ui/behavioural-games; may push to those two repositories only
+#     craftecosystem-ui/behavioural-games; may push to those two repositories only
 #   inline policy shriii-ecr-pull on the instance role shriii-backend-ec2 (pull from those repositories)
 set -euo pipefail
 export MSYS_NO_PATHCONV=1
@@ -17,11 +17,11 @@ export AWS_REGION="${AWS_REGION:-ap-south-1}"
 export AWS_PAGER=""
 
 PROJECT=shriii-kiosk-games
-REPO_SLUG=cxacraftecosystem-ui/behavioural-games
+REPO_SLUG=craftecosystem-ui/behavioural-games
 # This repository uses GitHub's immutable OIDC subject (owner and repository ids), so the token's sub is
 # repo:<owner>@<owner id>/<repo>@<repo id>:ref:refs/heads/main. Both forms are accepted, for main only.
-REPO_IDS="$(gh api "repos/$REPO_SLUG" --jq '"cxacraftecosystem-ui@\(.owner.id)/behavioural-games@\(.id)"' 2>/dev/null ||
-  echo "cxacraftecosystem-ui@293924172/behavioural-games@1429338453")"
+REPO_IDS="$(gh api "repos/$REPO_SLUG" --jq '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"' 2>/dev/null ||
+  echo "craftecosystem-ui@368204334/behavioural-games@1429338453")"
 ACCOUNT="$(aws sts get-caller-identity --query Account --output text)"
 TAGS=("Key=Project,Value=$PROJECT")
 log() { printf '[provision-ecr] %s\n' "$*"; }
