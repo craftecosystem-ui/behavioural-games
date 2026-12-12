@@ -2,14 +2,15 @@
 # Every exception is scoped to one package version and expires, so the scheduled scan fails again on review day.
 
 [[PackageOverrides]]
-name = "minimatch"
-version = "3.1.5"
+name = "glob"
+version = "7.2.3"
 ecosystem = "npm"
 vulnerability.ignore = true
-effectiveUntil = 2026-12-31
-reason = """GHSA-g3hv-75wg-m249 (globparts DoS) is fixed only in minimatch 11.0.1. minimatch 3 is pulled in by \
-@electron/asar 3.4.1 (pinned exactly by app-builder-lib 26.18.0, the latest electron-builder), dir-compare 4/5 \
-and glob 7, which call minimatch's default export; minimatch 11 has none, so overriding it breaks kiosk \
-packaging. Build-time only: the patterns come from our electron-builder config, never from users. Every \
-other minimatch line is overridden to 11.0.3 in pnpm-workspace.yaml. Remove when electron-builder moves to \
-@electron/asar 4."""
+effectiveUntil = 2027-03-31
+reason = """GHSA-c6wh-w8c3-cv3g (an absolute `ignore` pattern is bypassed when root or cwd contains braces) is \
+fixed only in glob 14.0.6, with no 7.x release. glob 7 is pulled in by @electron/asar 3.4.1 (pinned exactly by \
+app-builder-lib 26.18.0 and 26.18.1, the latest electron-builder) and by rimraf 2.6.3 under temp 0.9.4 and \
+electron-winstaller. Both call glob 7's callback default export, which glob 14 drops, so overriding it breaks \
+kiosk packaging. Neither passes the `ignore` option, the paths are our own build directories, and none of it \
+ships in an app. Every other glob line is overridden to 14.0.9 in pnpm-workspace.yaml. Remove when \
+electron-builder moves to @electron/asar 4."""
