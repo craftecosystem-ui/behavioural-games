@@ -35,3 +35,4 @@ frontend/apps/kiosk/dist-e2e/
 
 # Vercel CLI link state (vercel link)
 .vercel
+supabase/.temp/
