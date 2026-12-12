@@ -11716,6 +11716,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File",
             "description": ".csv or .xlsx file"
@@ -11737,6 +11738,7 @@
         "properties": {
           "file": {
             "type": "string",
+            "format": "binary",
             "contentMediaType": "application/octet-stream",
             "title": "File",
             "description": "WAV (PCM) or Ogg/Opus, at most 10 MB"
