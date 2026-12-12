@@ -169,7 +169,6 @@ jobs:
         # Standalone uv projects (own pyproject + uv.lock, not root workspace members).
         project: [tools/audio-pipeline, tools/asr-bakeoff, frontend/packages/session-crypto/python]
         include:
-          # onnxruntime (1.32.0) publishes no CPython 3.15 wheel yet, so the ASR bake-off stays on 3.14.
           - project: tools/asr-bakeoff
             python: "3.14"
     defaults:

@@ -45,7 +45,6 @@ if (withRenderer) {
 const common = {
   bundle: true,
   platform: 'node',
-  // Electron's embedded Node, not the repository's Node 26: Electron 45 ships Node 24.22.
   target: 'node24',
   sourcemap: 'linked',
   legalComments: 'none',

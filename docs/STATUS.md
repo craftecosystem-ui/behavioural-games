@@ -208,6 +208,15 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
   about 838 MB on 2026-10-22 (far below the 8 GB disk) is still open. No kiosk fleet, Ubuntu Core image rollout or
   OTA ring has run outside CI. Preview deployments stay on the in-app demo API.
 
+- **Electron 46 removes the synchronous `safeStorage` calls** the kiosk outbox key store uses (`loadOrCreateKek` in
+  `frontend/apps/kiosk-electron/src/main/index.ts`); Electron 45 deprecates them. The async API reports availability
+  differently on keyring-less Linux, so the move must keep existing device KEKs readable under their stored protection
+  label. It has to land before the kiosk moves to Electron 46.
+- **The ASR bake-off stays on Python 3.14** in CI: onnxruntime 1.32.0 publishes no CPython 3.15 wheel yet.
+- **sherpa-onnx 2.0 is not yet recalibrated.** It changes keyword-threshold scoring, so the ASR bake-off calibration
+  and the Windows real-model smoke test must be re-run (on a dispatched workflow, not a developer machine) before its
+  thresholds are relied on.
+
 ## Live checks (2026-11-04)
 
 | Check | Result |

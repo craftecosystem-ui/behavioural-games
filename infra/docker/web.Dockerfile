@@ -22,7 +22,6 @@ ENV PNPM_HOME=/pnpm \
     ELECTRON_SKIP_BINARY_DOWNLOAD=1 \
     TURBO_TELEMETRY_DISABLED=1 \
     NEXT_TELEMETRY_DISABLED=1
-# Node 25 and later no longer ship Corepack, so it is installed from npm; it reads the pnpm pin from packageManager.
 RUN npm install --global corepack@0.37.0 && corepack enable
 WORKDIR /repo
 
