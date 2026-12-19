@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from shriii_api.auth.rbac import Perm, Principal, Role
 from shriii_api.auth.tokens import DEVICE_TOKEN_PREFIX, AuthError, verify_jwt
-from shriii_api.db.models.ops import Kiosk
+from shriii_api.db.models.ops import Kiosk, StaffUser
 from shriii_api.db.session import session_factory
 from shriii_api.security import token_digest
 from shriii_api.settings import Settings, get_settings
@@ -93,7 +93,33 @@ def resolve_principal(request: Request, settings: Settings) -> Principal | None:
         return None
     if token.startswith(DEVICE_TOKEN_PREFIX):
         return _resolve_device(token)
-    return verify_jwt(settings, token)
+    principal = verify_jwt(settings, token)
+    if settings.auth_mode == "local":
+        return _refresh_staff_principal(principal)
+    return principal
+
+
+def _refresh_staff_principal(principal: Principal) -> Principal:
+    with session_factory()() as session:
+        user = session.get(StaffUser, principal.sub)
+        if user is None or user.disabled:
+            raise AuthError("staff account is missing or disabled")
+        roles: set[Role] = set()
+        for value in user.roles or []:
+            try:
+                role = Role(str(value).lower())
+            except ValueError:
+                continue
+            if role is not Role.KIOSK_DEVICE:
+                roles.add(role)
+        if not roles:
+            raise AuthError("staff account holds no recognised role")
+        return Principal(
+            sub=principal.sub,
+            roles=frozenset(roles),
+            kind="user",
+            studies=frozenset(str(x) for x in user.studies or []),
+        )
 
 
 def get_principal(request: Request, settings: SettingsDep) -> Principal:

@@ -173,6 +173,26 @@ def test_participant_erasure_cascade(
     assert _count("SELECT count(*) FROM kiosk_raw.events WHERE session_id = :s", s=uuid.UUID(sid)) == 0
 
 
+def test_a_completed_erasure_receipt_stays_inside_its_study(
+    client: TestClient, auth: Any, admin: dict[str, str], researcher: dict[str, str], kiosk: dict[str, Any]
+) -> None:
+    ctx = _setup_participant(client, admin, researcher, kiosk)
+    req = client.post(
+        "/api/v1/participants/erasure-requests",
+        headers=researcher,
+        json={"scope": "participant", "pid": ctx["pid"], "reason": "participant request"},
+    )
+    assert req.status_code == 202, req.text
+    url = f"/api/v1/participants/erasure-requests/{req.json()['request_id']}"
+    drain()
+    outsider = auth("researcher", sub="outsider", studies=["study-a"])
+    assert client.get(url, headers=outsider).status_code == 403
+    mine = client.get(url, headers=researcher)
+    assert mine.status_code == 200
+    assert mine.json()["status"] == "completed" and mine.json()["receipt"] is not None
+    assert client.get(url, headers=admin).status_code == 200
+
+
 def test_session_erasure_from_report_token(client: TestClient, kiosk: dict[str, Any]) -> None:
     events = session_events()
     client.post("/api/v1/events/batch", json=make_batch(events), headers=kiosk["headers"])
@@ -209,6 +229,27 @@ def test_legal_hold_blocks_erasure(
     drain()
     status = client.get(f"/api/v1/participants/erasure-requests/{req['request_id']}", headers=researcher).json()
     assert status["status"] == "blocked_legal_hold"
+    assert _count("SELECT count(*) FROM kiosk_raw.events WHERE session_id = :s", s=uuid.UUID(sid)) == 10
+
+
+def test_session_erasure_needs_a_real_session_and_the_right_channel(
+    client: TestClient, researcher: dict[str, str], kiosk: dict[str, Any]
+) -> None:
+    events = session_events()
+    sid = events[0]["session_id"]
+    client.post("/api/v1/events/batch", json=make_batch(events), headers=kiosk["headers"])
+    unknown = client.post(
+        "/api/v1/participants/erasure-requests",
+        headers=researcher,
+        json={"scope": "session", "session_id": str(uuid.uuid4())},
+    )
+    assert unknown.status_code == 404
+    wrong_channel = client.post(
+        "/api/v1/participants/erasure-requests",
+        headers=kiosk["headers"],
+        json={"scope": "session", "session_id": sid, "channel": "administrator"},
+    )
+    assert wrong_channel.status_code == 403
     assert _count("SELECT count(*) FROM kiosk_raw.events WHERE session_id = :s", s=uuid.UUID(sid)) == 10
 
 

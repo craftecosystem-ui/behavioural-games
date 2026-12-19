@@ -22,6 +22,7 @@ export SHRIII_KIOSK_USER_DATA="$SHRIII_ROOT/userdata"
 export HOME="$KIOSK_HOME"
 # Printer from config only; never from the inherited environment.
 unset SHRIII_PRINTER SHRIII_KIOSK_DEV_URL SHRIII_PLAINTEXT_OUTBOX SHRIII_ALLOW_HTTP_API SHRIII_DEVICE_TOKEN
+export SHRIII_ALLOW_WEAK_KEK=true
 # Device token written by enrolment (0600): authenticates uploads and remote-command polling.
 if [ -s "$TOKEN_FILE" ]; then
   SHRIII_DEVICE_TOKEN="$(cat "$TOKEN_FILE")"

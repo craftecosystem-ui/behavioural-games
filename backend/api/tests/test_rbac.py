@@ -110,6 +110,50 @@ def test_study_scoping(client: TestClient, auth: Any, kiosk: dict[str, Any], adm
     assert [s["study_id"] for s in client.get("/api/v1/studies", headers=scoped_a).json()] == ["study-a"]
 
 
+def test_other_study_writes_and_job_controls_are_refused(
+    client: TestClient, auth: Any, kiosk: dict[str, Any], admin: dict[str, str]
+) -> None:
+    lead = auth("researcher", sub="lead")
+    for sid in ("study-a", "study-b"):
+        client.post(
+            "/api/v1/studies", headers=lead, json={"study_id": sid, "code": "S1", "name": sid, "stage": "pilot"}
+        )
+    events = session_events(pid=None)
+    sid = events[0]["session_id"]
+    client.post("/api/v1/events/batch", json=make_batch(events), headers=kiosk["headers"])
+    pid = client.post("/api/v1/participants", headers=lead, json={"study_id": "study-b"}).json()["pid"]
+    pairing = client.post(
+        f"/api/v1/participants/{pid}/pairing-codes", headers=lead, json={"study_id": "study-b", "occasion_id": "T1"}
+    ).json()
+    linked = client.post(
+        "/api/v1/participants/link",
+        headers=kiosk["headers"],
+        json={"session_id": sid, "pairing_code": pairing["code"]},
+    )
+    assert linked.status_code == 201
+    scoped_a = auth("researcher", sub="scoped-a", studies=["study-a"])
+    scoped_b = auth("researcher", sub="scoped-b", studies=["study-b"])
+
+    manual = {"session_id": sid, "pid": pid, "second_linker": "x"}
+    assert client.post("/api/v1/participants/link", headers=scoped_a, json=manual).status_code == 403
+
+    client.post("/api/v1/reports", headers=kiosk["headers"], json={"session_id": sid, "report_mode": "thank_you"})
+    report_id = client.get("/api/v1/reports", headers=scoped_b, params={"session_id": sid}).json()[0]["report_id"]
+    withdraw = {"reason": "wrong participant"}
+    assert client.post(f"/api/v1/reports/{report_id}/withdraw", headers=scoped_a, json=withdraw).status_code == 403
+    assert client.post(f"/api/v1/reports/{report_id}/withdraw", headers=scoped_b, json=withdraw).status_code == 200
+
+    erasure = client.post(
+        "/api/v1/participants/erasure-requests", headers=scoped_b, json={"scope": "session", "session_id": sid}
+    )
+    assert erasure.status_code == 202
+    request_id, job_id = erasure.json()["request_id"], erasure.json()["job_id"]
+    assert client.post(f"/api/v1/admin/jobs/{job_id}/cancel", headers=scoped_b).status_code == 403
+    assert client.post(f"/api/v1/admin/jobs/{job_id}/cancel", headers=admin).status_code == 200
+    cancelled = client.get(f"/api/v1/participants/erasure-requests/{request_id}", headers=admin).json()
+    assert cancelled["status"] == "failed" and cancelled["error"] == "erasure job cancelled"
+
+
 def test_device_restrictions(client: TestClient, kiosk: dict[str, Any], admin: dict[str, str]) -> None:
     other = client.post("/api/v1/admin/kiosks", json={"kiosk_id": "kiosk-002", "site_id": "s2"}, headers=admin)
     events = session_events(kiosk_id="kiosk-002")

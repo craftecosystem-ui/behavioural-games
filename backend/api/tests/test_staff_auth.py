@@ -89,6 +89,23 @@ def test_login_issues_a_working_token(local_client: TestClient) -> None:
     assert dev.status_code == 404
 
 
+def test_token_stops_working_when_the_account_is_disabled(local_client: TestClient) -> None:
+    from shriii_api.db.models.ops import StaffUser  # noqa: PLC0415
+    from shriii_api.db.session import session_scope  # noqa: PLC0415
+
+    _create()
+    token = local_client.post("/api/v1/auth/login", json={"username": "ops-admin", "password": PASSWORD}).json()[
+        "access_token"
+    ]
+    headers = {"Authorization": f"Bearer {token}"}
+    assert local_client.get("/api/v1/auth/me", headers=headers).status_code == 200
+    with session_scope() as db:
+        user = db.get(StaffUser, "ops-admin")
+        assert user is not None
+        user.disabled = True
+    assert local_client.get("/api/v1/auth/me", headers=headers).status_code == 401
+
+
 def test_wrong_password_and_lockout(local_client: TestClient) -> None:
     _create()
     for _ in range(3):

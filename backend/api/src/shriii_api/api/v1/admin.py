@@ -41,6 +41,8 @@ from shriii_api.worker import queue
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
+GOVERNANCE_JOB_TYPES = ("erasure", "retention")
+
 SiteMode = Literal["supervised", "open_public"]
 TraitStatus = Literal["unvalidated", "research_only", "validated_broad_style", "validated_banded", "withheld"]
 
@@ -936,7 +938,7 @@ def enqueue_job(
 ) -> JobOut:
     if body.job_type not in queue.JOB_TYPES:
         raise_error(422, "unknown_job_type", f"job_type must be one of {', '.join(queue.JOB_TYPES)}")
-    if body.job_type in ("erasure", "retention") and not principal.is_admin:
+    if body.job_type in GOVERNANCE_JOB_TYPES and not principal.is_admin:
         raise_error(403, "forbidden", "governance jobs are admin only")
     job = queue.enqueue(
         db,
@@ -951,6 +953,13 @@ def enqueue_job(
     return JobOut.model_validate(job)
 
 
+def _ensure_job_owner(principal: Principal, job: Job) -> None:
+    if principal.is_admin:
+        return
+    if job.job_type in GOVERNANCE_JOB_TYPES or job.created_by != principal.sub:
+        raise_error(403, "forbidden", "job belongs to another caller or is a governance job")
+
+
 @router.get("/jobs", response_model=Page[JobOut], summary="Jobs")
 def list_jobs(
     db: DbSession,
@@ -961,6 +970,8 @@ def list_jobs(
     job_type: str | None = None,
 ) -> Page[JobOut]:
     stmt = select(Job)
+    if not principal.is_admin:
+        stmt = stmt.where(Job.created_by == principal.sub, Job.job_type.not_in(GOVERNANCE_JOB_TYPES))
     if status_filter:
         stmt = stmt.where(Job.status == status_filter)
     if job_type:
@@ -977,6 +988,7 @@ def get_job(
     job = db.get(Job, job_id)
     if job is None:
         raise_error(404, "unknown_job", "job not found")
+    _ensure_job_owner(principal, job)
     return JobOut.model_validate(job)
 
 
@@ -990,6 +1002,7 @@ def retry_job(
     job = db.get(Job, job_id, with_for_update=True)
     if job is None:
         raise_error(404, "unknown_job", "job not found")
+    _ensure_job_owner(principal, job)
     if job.status not in ("failed", "cancelled"):
         raise_error(409, "job_not_failed", f"job is {job.status}")
     job.status, job.attempts, job.error, job.run_after, job.finished_at = "queued", 0, None, datetime.now(UTC), None
@@ -1004,11 +1017,18 @@ def cancel_job(
     db: DbSession,
     principal: Annotated[Principal, Depends(require(Perm.JOBS_WRITE))],
 ) -> JobOut:
+    job = db.get(Job, job_id)
+    if job is None:
+        raise_error(404, "unknown_job", "job not found")
+    _ensure_job_owner(principal, job)
     if not queue.cancel(db, job_id):
         raise_error(409, "job_not_cancellable", "only queued jobs can be cancelled")
-    job = db.get(Job, job_id)
-    assert job is not None
     db.refresh(job)
+    if job.job_type == "erasure":
+        request_id = (job.inputs or {}).get("request_id")
+        erasure = db.get(ErasureRequest, uuid.UUID(request_id)) if request_id else None
+        if erasure is not None and erasure.status == "requested":
+            erasure.status, erasure.error = "failed", "erasure job cancelled"
     set_audit(request, action="jobs.cancel", resource_type="job", resource_id=str(job_id))
     return JobOut.model_validate(job)
 

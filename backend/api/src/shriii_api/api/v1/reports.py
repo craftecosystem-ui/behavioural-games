@@ -192,6 +192,9 @@ def withdraw(
     report = db.get(Report, report_id)
     if report is None:
         raise_error(404, "unknown_report", "report not found")
+    session_row = db.get(GameSession, report.session_id)
+    study_id = session_row.study_id if session_row else None
+    ensure_study_access(request, principal, study_id)
     report.withdrawn_at = datetime.now(UTC)
     report.withdrawn_reason = body.reason
     db.add(
@@ -203,7 +206,13 @@ def withdraw(
             note=body.reason,
         )
     )
-    set_audit(request, action="reports.withdraw", resource_type="report", resource_id=str(report_id))
+    set_audit(
+        request,
+        action="reports.withdraw",
+        resource_type="report",
+        resource_id=str(report_id),
+        study_id=study_id,
+    )
     return ReportOut.model_validate(report)
 
 

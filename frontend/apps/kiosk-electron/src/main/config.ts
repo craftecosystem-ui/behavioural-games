@@ -45,6 +45,7 @@ export interface KioskConfig {
   readonly recipientKeysPath: string | null;
   /** Allow the unencrypted `none_dev` outbox mode (never in packaged builds). */
   readonly allowPlaintextOutbox: boolean;
+  readonly allowWeakKekProtection: boolean;
   /** Outbox policy YAML override (defaults to the packaged policy). */
   readonly outboxPolicyPath: string | null;
   readonly printer: PrinterConfig;
@@ -194,6 +195,8 @@ export function resolveConfig(options: {
     allowPlaintextOutbox:
       !options.isPackaged &&
       String(env.SHRIII_PLAINTEXT_OUTBOX ?? f.allowPlaintextOutbox ?? 'true') !== 'false',
+    allowWeakKekProtection:
+      String(env.SHRIII_ALLOW_WEAK_KEK ?? f.allowWeakKekProtection ?? 'false') === 'true',
     outboxPolicyPath: str(pick('SHRIII_OUTBOX_POLICY', 'outboxPolicyPath'), 'outboxPolicyPath'),
     printer: parsePrinter(f.printer, env),
     update: {

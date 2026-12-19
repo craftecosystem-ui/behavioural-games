@@ -131,9 +131,12 @@ def test_jobs_api(client: Any, admin: dict[str, str], researcher: dict[str, str]
     denied = client.post("/api/v1/admin/jobs", headers=researcher, json={"job_type": "retention", "inputs": {}})
     assert denied.status_code == 403
     drain()
-    job = client.get(f"/api/v1/admin/jobs/{r.json()['job_id']}", headers=researcher).json()
+    job_id = r.json()["job_id"]
+    job = client.get(f"/api/v1/admin/jobs/{job_id}", headers=admin).json()
     assert job["status"] == "succeeded" and job["progress"] == 1.0
     assert "stale_kiosks" in job["result"]
+    assert client.get(f"/api/v1/admin/jobs/{job_id}", headers=researcher).status_code == 403
+    assert client.get("/api/v1/admin/jobs", headers=researcher).json()["total"] == 0
 
 
 def test_stale_job_on_its_last_attempt_fails_instead_of_looping(settings: Any) -> None:
