@@ -366,7 +366,10 @@ def get_erasure(
         raise_error(404, "unknown_erasure_request", "erasure request not found")
     if principal.kind == "device" and req.requested_by != principal.sub:
         raise_error(403, "erasure_forbidden", "erasure request belongs to another caller")
-    ensure_study_access(request, principal, _erasure_study(db, req))
+    study_id = _erasure_study(db, req)
+    if study_id is None and not (principal.is_admin or "*" in principal.studies) and req.requested_by != principal.sub:
+        raise_error(403, "erasure_forbidden", "erasure request belongs to another caller")
+    ensure_study_access(request, principal, study_id)
     out = ErasureOut.model_validate(req)
     receipt = db.execute(select(ErasureReceipt).where(ErasureReceipt.request_id == request_id)).scalar_one_or_none()
     if receipt is not None:

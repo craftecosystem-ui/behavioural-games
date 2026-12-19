@@ -38,6 +38,7 @@ const env = {
   SHRIII_KIOSK_USER_DATA: path.join(work, 'user-data'),
   SHRIII_KIOSK_ID: 'kiosk-smoke-01',
   SHRIII_RECIPIENT_KEYS: keysFile,
+  SHRIII_ALLOW_WEAK_KEK: 'true',
   SHRIII_PRINTER: `virtual:${prints}`,
   ELECTRON_ENABLE_LOGGING: '0',
 };

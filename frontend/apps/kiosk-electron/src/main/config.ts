@@ -45,7 +45,6 @@ export interface KioskConfig {
   readonly recipientKeysPath: string | null;
   /** Allow the unencrypted `none_dev` outbox mode (never in packaged builds). */
   readonly allowPlaintextOutbox: boolean;
-  /** Accept a device KEK held with `plain_file` or `basic_text` protection (only for images whose disk is encrypted). */
   readonly allowWeakKekProtection: boolean;
   /** Outbox policy YAML override (defaults to the packaged policy). */
   readonly outboxPolicyPath: string | null;

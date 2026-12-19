@@ -78,12 +78,13 @@ function originOf(value: string | undefined): string | null {
 const connectOrigins = [
   originOf(process.env.NEXT_PUBLIC_OIDC_ISSUER),
   originOf(process.env.NEXT_PUBLIC_KIOSK_API_BASE),
+  ...(process.env.NEXT_PUBLIC_CSP_CONNECT_ORIGINS ?? '').split(/[\s,]+/).map(originOf),
   googleSignIn ? 'https://accounts.google.com' : null,
 ].filter((o): o is string => o !== null);
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProduction ? '' : " 'unsafe-eval'"}${googleSignIn ? ' https://accounts.google.com/gsi/client' : ''}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProduction ? '' : " 'unsafe-eval'"}${googleSignIn ? ' https://accounts.google.com/gsi/client' : ''}`,
   `style-src 'self' 'unsafe-inline'${googleSignIn ? ' https://accounts.google.com/gsi/style' : ''}`,
   `img-src 'self' data: blob:${googleSignIn ? ' https://*.googleusercontent.com' : ''}`,
   "font-src 'self' data:",

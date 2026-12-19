@@ -100,7 +100,9 @@ def test_token_stops_working_when_the_account_is_disabled(local_client: TestClie
     headers = {"Authorization": f"Bearer {token}"}
     assert local_client.get("/api/v1/auth/me", headers=headers).status_code == 200
     with session_scope() as db:
-        db.get(StaffUser, "ops-admin").disabled = True
+        user = db.get(StaffUser, "ops-admin")
+        assert user is not None
+        user.disabled = True
     assert local_client.get("/api/v1/auth/me", headers=headers).status_code == 401
 
 
