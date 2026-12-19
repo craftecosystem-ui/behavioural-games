@@ -13,6 +13,7 @@ from sqlalchemy import func, select
 from shriii_api.api.deps import DbSession, SettingsDep, ensure_study_access, raise_error, require, set_audit
 from shriii_api.api.schemas import ApiModel, Limit, Offset, Page
 from shriii_api.auth.rbac import Perm, Principal
+from shriii_api.db.models.kiosk_raw import GameSession
 from shriii_api.db.models.participants import (
     ConsentArtefact,
     ErasureReceipt,
@@ -178,6 +179,29 @@ def _participant(db: DbSession, request: Request, principal: Principal, pid: str
     return p
 
 
+def _session(db: DbSession, request: Request, principal: Principal, session_id: uuid.UUID) -> GameSession:
+    row = db.get(GameSession, session_id)
+    if row is None:
+        raise_error(404, "unknown_session", "session not found")
+    if principal.kind == "device" and principal.kiosk_id != row.kiosk_id:
+        raise_error(403, "kiosk_mismatch", "session belongs to another kiosk")
+    ensure_study_access(request, principal, row.study_id)
+    return row
+
+
+def _erasure_study(db: DbSession, req: ErasureRequest) -> str | None:
+    if req.session_id is not None:
+        row = db.get(GameSession, req.session_id)
+        return row.study_id if row is not None else None
+    if req.pid is not None:
+        p = db.get(Participant, req.pid)
+        return p.study_id if p is not None else None
+    if req.pid_hmac is not None:
+        p = db.execute(select(Participant).where(Participant.pid_hmac == req.pid_hmac)).scalar_one_or_none()
+        return p.study_id if p is not None else None
+    return None
+
+
 def create_erasure_request(
     db: DbSession,
     settings: SettingsDep,
@@ -269,6 +293,9 @@ def link(
 ) -> LinkOut:
     if principal.kind == "device" and body.pid is not None:
         raise_error(403, "manual_link_forbidden", "devices link only by pairing code or QR token")
+    _session(db, request, principal, body.session_id)
+    if body.pid is not None:
+        _participant(db, request, principal, body.pid)
     row = participant_svc.link_session(
         db,
         session_id=body.session_id,
@@ -309,6 +336,10 @@ def request_erasure(
         pid = _participant(db, request, principal, body.pid).pid
     elif body.session_id is None:
         raise_error(422, "session_required", "session erasure needs a session_id")
+    else:
+        _session(db, request, principal, body.session_id)
+    if principal.kind == "device" and body.channel != "kiosk_hand_icon":
+        raise_error(403, "channel_forbidden", "devices request erasure only by the kiosk hand icon")
     req = create_erasure_request(
         db,
         settings,
@@ -333,6 +364,9 @@ def get_erasure(
     req = db.get(ErasureRequest, request_id)
     if req is None:
         raise_error(404, "unknown_erasure_request", "erasure request not found")
+    if principal.kind == "device" and req.requested_by != principal.sub:
+        raise_error(403, "erasure_forbidden", "erasure request belongs to another caller")
+    ensure_study_access(request, principal, _erasure_study(db, req))
     out = ErasureOut.model_validate(req)
     receipt = db.execute(select(ErasureReceipt).where(ErasureReceipt.request_id == request_id)).scalar_one_or_none()
     if receipt is not None:

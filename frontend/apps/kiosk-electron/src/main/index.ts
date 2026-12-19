@@ -161,6 +161,13 @@ function openOutbox(
   let encryption: OutboxEncryption;
   if (cfg.recipientKeysPath) {
     const store = secretStore();
+    const weak = store.protection === 'plain_file' || store.protection === 'basic_text';
+    if (weak && !cfg.allowWeakKekProtection && !cfg.allowPlaintextOutbox) {
+      log.error('device KEK protection is too weak: outbox unavailable, sessions cannot start', {
+        protection: store.protection,
+      });
+      return { outbox: null, encryption: 'unavailable' };
+    }
     const { kek, created } = loadOrCreateKek(path.join(userData, 'keys'), store);
     if (created) log.info('device KEK created', { protection: store.protection });
     encryption = { mode: 'sealed', kek, recipients: loadRecipientKeys(cfg.recipientKeysPath) };

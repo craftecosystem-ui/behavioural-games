@@ -32,6 +32,7 @@ describe('config', () => {
     expect(c.apiOrigin).toBeNull();
     expect(c.printer).toEqual({ kind: 'virtual', outputDir: null });
     expect(c.allowPlaintextOutbox).toBe(true);
+    expect(c.allowWeakKekProtection).toBe(false);
     expect(c.update.ring10Percent).toBe(10);
   });
 
@@ -44,6 +45,7 @@ describe('config', () => {
     });
     expect(ok.apiOrigin).toBe('https://api.shriii.in');
     expect(ok.allowPlaintextOutbox).toBe(false);
+    expect(ok.allowWeakKekProtection).toBe(false);
     expect(ok.devUrl).toBeNull();
     expect(() =>
       resolveConfig({

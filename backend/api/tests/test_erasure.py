@@ -212,6 +212,27 @@ def test_legal_hold_blocks_erasure(
     assert _count("SELECT count(*) FROM kiosk_raw.events WHERE session_id = :s", s=uuid.UUID(sid)) == 10
 
 
+def test_session_erasure_needs_a_real_session_and_the_right_channel(
+    client: TestClient, researcher: dict[str, str], kiosk: dict[str, Any]
+) -> None:
+    events = session_events()
+    sid = events[0]["session_id"]
+    client.post("/api/v1/events/batch", json=make_batch(events), headers=kiosk["headers"])
+    unknown = client.post(
+        "/api/v1/participants/erasure-requests",
+        headers=researcher,
+        json={"scope": "session", "session_id": str(uuid.uuid4())},
+    )
+    assert unknown.status_code == 404
+    wrong_channel = client.post(
+        "/api/v1/participants/erasure-requests",
+        headers=kiosk["headers"],
+        json={"scope": "session", "session_id": sid, "channel": "administrator"},
+    )
+    assert wrong_channel.status_code == 403
+    assert _count("SELECT count(*) FROM kiosk_raw.events WHERE session_id = :s", s=uuid.UUID(sid)) == 10
+
+
 MATCHED_FOR_SESSION = (
     "SELECT count(*) FROM validation.matched_records WHERE session_ids @> jsonb_build_array(CAST(:s AS text))"
 )
