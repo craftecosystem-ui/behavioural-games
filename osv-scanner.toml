@@ -6,11 +6,25 @@ name = "glob"
 version = "7.2.3"
 ecosystem = "npm"
 vulnerability.ignore = true
-effectiveUntil = 2027-03-31
+effectiveUntil = 2027-01-23
 reason = """GHSA-c6wh-w8c3-cv3g (an absolute `ignore` pattern is bypassed when root or cwd contains braces) is \
 fixed only in glob 14.0.6, with no 7.x release. glob 7 is pulled in by @electron/asar 3.4.1 (pinned exactly by \
-app-builder-lib 26.18.0 and 26.18.1, the latest electron-builder) and by rimraf 2.6.3 under temp 0.9.4 and \
-electron-winstaller. Both call glob 7's callback default export, which glob 14 drops, so overriding it breaks \
-kiosk packaging. Neither passes the `ignore` option, the paths are our own build directories, and none of it \
-ships in an app. The only other glob line is glob 15 under rimraf 6. Remove when \
-electron-builder moves to @electron/asar 4."""
+app-builder-lib 26.18.1, the latest stable electron-builder, and required as ^3.2.1 by electron-winstaller 5.4.0) \
+and by rimraf 2.6.3 under temp 0.9.4. asar promisifies glob's callback export and rimraf 2 calls it with a \
+callback; glob 14 returns a promise and takes no callback, so an override would leave kiosk packaging waiting \
+forever. Neither passes the `ignore` option, the paths are our own build directories, and none of it ships in an \
+app. The only other glob line is glob 15 under rimraf 6. Remove when electron-builder 27 (now alpha, on \
+@electron/asar ^4.3.2) is stable."""
+
+[[PackageOverrides]]
+name = "pillow"
+version = "13.0.0"
+ecosystem = "PyPI"
+vulnerability.ignore = true
+effectiveUntil = 2027-01-23
+reason = """GHSA-rr9w-vmjp-9cg9 (ImageMath integer divide and modulo trap on INT32_MIN by -1, crashing the \
+process) has no release: 13.0.0 is the newest Pillow on PyPI, with no pre-release, and the fix (Pillow commit \
+f1d7ae1) is only on Pillow's main branch. The crash needs a call into PIL.ImageMath. Nothing in this repository \
+imports PIL, and of the packages that bring Pillow in (matplotlib 3.11.2, through pingouin 0.7.0 and seaborn \
+0.13.2 in shriii-validation, and so into the API image), only matplotlib imports it, for Image, PngImagePlugin, \
+TiffTags, features and ImageTk; none of them imports ImageMath. Move to the first fixed Pillow release."""

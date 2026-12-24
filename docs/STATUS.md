@@ -218,15 +218,18 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
   thresholds are relied on.
 - **Pillow 13.0.0 has an open advisory with no fixed release** (ImageMath integer division and modulo can raise a
   hardware exception; Dependabot alert 79). Pillow comes in only through matplotlib, which pingouin and seaborn pull
-  into `shriii-validation` and so into the API image; nothing here calls `PIL.ImageMath`. Move to the first fixed
-  release when Pillow publishes one.
+  into `shriii-validation` and so into the API image; nothing here imports `PIL.ImageMath`, and matplotlib, the
+  only dependency that imports Pillow, does not either. The fix is merged on Pillow's main branch but not released.
+  `osv-scanner.toml` ignores Pillow 13.0.0 for this advisory until 2027-01-23, so the daily scan raises it again
+  then. Move to the first fixed release when Pillow publishes one.
 - **Held below latest:** mpmath stays on 1.3.0 because sympy 1.14.0 still requires `mpmath<1.4`; the kiosk-electron
   package keeps `@types/node` 24 to match the Node 24.24 inside Electron 45.8; electron-builder 26.18.1 still pins
-  `@electron/asar` 3 (the glob 7 exception in `osv-scanner.toml`). `stats/r-psychometrics/renv.lock` stays on the
-  2026-12-11 Posit Package Manager snapshot and rocker/r-ver 4.6.2 digest: refreshing it runs
-  `tools/update-lock.sh` in Docker. The card-sort Android build stays on JDK 21, as its README records for Android
-  Gradle Plugin 9.4.1 and Gradle 9.8.2, and the kiosk snap stays on base `core24` to match the Ubuntu Core 24 model.
-  PostgreSQL stays on 18 in CI and compose although 19 is out: the major follows the managed database (PLT-08).
+  `@electron/asar` 3 (the glob 7 exception in `osv-scanner.toml`, which expires on 2027-01-23).
+  `stats/r-psychometrics/renv.lock` stays on the 2026-12-11 Posit Package Manager snapshot and rocker/r-ver 4.6.2
+  digest: refreshing it runs `tools/update-lock.sh` in Docker. The card-sort Android build stays on JDK 21, as its
+  README records for Android Gradle Plugin 9.4.1 and Gradle 9.8.2, and the kiosk snap stays on base `core24` to
+  match the Ubuntu Core 24 model. PostgreSQL stays on 18 in CI and compose although 19 is out: the major follows the
+  managed database (PLT-08).
 
 ## Live checks (2026-11-04)
 
