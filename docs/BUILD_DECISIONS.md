@@ -68,6 +68,7 @@ The table above records iteration 1 as decided. Later work kept every non-negoti
 | Hosting | Docker Compose, IaC deferred | Console on Vercel; API, worker and Caddy on one EC2 t3.small in `ap-south-1` (Docker Compose, images from ECR, secrets from SSM); Postgres on Supabase Pro in Mumbai. OpenTofu modules exist but the pilot does not use them |
 | Database engine | PostgreSQL 18 | 18 in development and CI; Supabase runs 17, so CI proves every migration on both |
 | Updates | Renovate | Dependabot (`.github/dependabot.yml`), grouped weekly with a 7-day soak |
+| Android JDK in CI | not decided | Amazon Corretto 21 (`distribution: corretto`) since 2026-12-24, when Adoptium took `api.adoptium.net` offline during a security incident; the card-sort app's [README](../frontend/apps/card-sort-app/README.md) gives the reasons for Corretto |
 
 ## Monorepo layout (iteration 1)
 
