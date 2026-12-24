@@ -16,6 +16,7 @@ export default defineConfig({
   // The web server must start from the app directory (Playwright defaults to the config's folder).
   ...(server ? { webServer: { ...server, cwd: webDir } } : {}),
   testDir: fileURLToPath(new URL('.', import.meta.url)),
+  outputDir: `${webDir}test-results/admin`,
   testMatch: /admin\.spec\.ts$/,
   fullyParallel: false,
   workers: 1,

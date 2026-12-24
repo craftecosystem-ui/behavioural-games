@@ -15,6 +15,7 @@ export default defineConfig({
   ...base,
   ...(server ? { webServer: { ...server, cwd: webDir } } : {}),
   testDir: fileURLToPath(new URL('.', import.meta.url)),
+  outputDir: `${webDir}test-results/research`,
   testMatch: /research\.spec\.ts$/,
   fullyParallel: false,
   workers: 1,
