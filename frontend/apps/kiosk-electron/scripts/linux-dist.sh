@@ -7,7 +7,7 @@ TARGETS="${1:-AppImage}"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq >/dev/null
 apt-get install -y -qq git ca-certificates libfuse2t64 squashfs-tools >/dev/null
-npm install -g --silent electron-builder@26.18.0
+npm install -g --silent electron-builder@26.18.1
 cd /app
 chmod +x release/linux-unpacked/shriii-kiosk release/linux-unpacked/chrome_crashpad_handler 2>/dev/null || true
 electron-builder --linux $TARGETS --x64 --prepackaged release/linux-unpacked --config electron-builder.yml --publish never

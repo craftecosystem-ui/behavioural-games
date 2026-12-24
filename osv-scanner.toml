@@ -12,5 +12,5 @@ fixed only in glob 14.0.6, with no 7.x release. glob 7 is pulled in by @electron
 app-builder-lib 26.18.0 and 26.18.1, the latest electron-builder) and by rimraf 2.6.3 under temp 0.9.4 and \
 electron-winstaller. Both call glob 7's callback default export, which glob 14 drops, so overriding it breaks \
 kiosk packaging. Neither passes the `ignore` option, the paths are our own build directories, and none of it \
-ships in an app. Every other glob line is overridden to 14.0.9 in pnpm-workspace.yaml. Remove when \
+ships in an app. The only other glob line is glob 15 under rimraf 6. Remove when \
 electron-builder moves to @electron/asar 4."""

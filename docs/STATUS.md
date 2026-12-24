@@ -224,7 +224,9 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
   package keeps `@types/node` 24 to match the Node 24.24 inside Electron 45.8; electron-builder 26.18.1 still pins
   `@electron/asar` 3 (the glob 7 exception in `osv-scanner.toml`). `stats/r-psychometrics/renv.lock` stays on the
   2026-12-11 Posit Package Manager snapshot and rocker/r-ver 4.6.2 digest: refreshing it runs
-  `tools/update-lock.sh` in Docker. The card-sort Android build stays on JDK 21, the JDK Capacitor 9 documents.
+  `tools/update-lock.sh` in Docker. The card-sort Android build stays on JDK 21, as its README records for Android
+  Gradle Plugin 9.4.1 and Gradle 9.8.2, and the kiosk snap stays on base `core24` to match the Ubuntu Core 24 model.
+  PostgreSQL stays on 18 in CI and compose although 19 is out: the major follows the managed database (PLT-08).
 
 ## Live checks (2026-11-04)
 
