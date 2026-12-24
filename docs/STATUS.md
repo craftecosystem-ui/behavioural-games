@@ -218,10 +218,10 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
   thresholds are relied on.
 - **Pillow 13.0.0 has an open advisory with no fixed release** (ImageMath integer division and modulo can raise a
   hardware exception; Dependabot alert 79). Pillow comes in only through matplotlib, which pingouin and seaborn pull
-  into `shriii-validation` and so into the API image; nothing here imports `PIL.ImageMath`, and matplotlib, the
-  only dependency that imports Pillow, does not either. The fix is merged on Pillow's main branch but not released.
-  `osv-scanner.toml` ignores Pillow 13.0.0 for this advisory until 2027-01-23, so the daily scan raises it again
-  then. Move to the first fixed release when Pillow publishes one.
+  into `shriii-validation` and so into the API image; nothing here imports `PIL.ImageMath`, and matplotlib, the only
+  dependency that imports Pillow, does not either. The fix is merged on Pillow's main branch but not released.
+  `osv-scanner.toml` ignores this one advisory (GHSA-rr9w-vmjp-9cg9) until 2027-01-23, so the daily scan raises it
+  again then. Move to the first fixed release when Pillow publishes one.
 - **Held below latest:** mpmath stays on 1.3.0 because sympy 1.14.0 still requires `mpmath<1.4`; the kiosk-electron
   package keeps `@types/node` 24 to match the Node 24.24 inside Electron 45.8; electron-builder 26.18.1 still pins
   `@electron/asar` 3 (the glob 7 exception in `osv-scanner.toml`, which expires on 2027-01-23).

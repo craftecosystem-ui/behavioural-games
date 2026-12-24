@@ -1,13 +1,10 @@
 # OSV-Scanner configuration for the lockfiles in this directory (pnpm-lock.yaml, uv.lock).
-# Every exception is scoped to one package version and expires, so the scheduled scan fails again on review day.
+# Every exception names one advisory and expires, so the scheduled scan fails again on review day.
 
-[[PackageOverrides]]
-name = "glob"
-version = "7.2.3"
-ecosystem = "npm"
-vulnerability.ignore = true
-effectiveUntil = 2027-01-23
-reason = """GHSA-c6wh-w8c3-cv3g (an absolute `ignore` pattern is bypassed when root or cwd contains braces) is \
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+ignoreUntil = 2027-01-23
+reason = """glob 7.2.3: an absolute `ignore` pattern is bypassed when root or cwd contains braces, which is \
 fixed only in glob 14.0.6, with no 7.x release. glob 7 is pulled in by @electron/asar 3.4.1 (pinned exactly by \
 app-builder-lib 26.18.1, the latest stable electron-builder, and required as ^3.2.1 by electron-winstaller 5.4.0) \
 and by rimraf 2.6.3 under temp 0.9.4. asar promisifies glob's callback export and rimraf 2 calls it with a \
@@ -16,14 +13,11 @@ forever. Neither passes the `ignore` option, the paths are our own build directo
 app. The only other glob line is glob 15 under rimraf 6. Remove when electron-builder 27 (now alpha, on \
 @electron/asar ^4.3.2) is stable."""
 
-[[PackageOverrides]]
-name = "pillow"
-version = "13.0.0"
-ecosystem = "PyPI"
-vulnerability.ignore = true
-effectiveUntil = 2027-01-23
-reason = """GHSA-rr9w-vmjp-9cg9 (ImageMath integer divide and modulo trap on INT32_MIN by -1, crashing the \
-process) has no release: 13.0.0 is the newest Pillow on PyPI, with no pre-release, and the fix (Pillow commit \
+[[IgnoredVulns]]
+id = "GHSA-rr9w-vmjp-9cg9"
+ignoreUntil = 2027-01-23
+reason = """Pillow 13.0.0: ImageMath integer divide and modulo trap on INT32_MIN by -1, crashing the \
+process. No release fixes it: 13.0.0 is the newest Pillow on PyPI, with no pre-release, and the fix (Pillow commit \
 f1d7ae1) is only on Pillow's main branch. The crash needs a call into PIL.ImageMath. Nothing in this repository \
 imports PIL, and of the packages that bring Pillow in (matplotlib 3.11.2, through pingouin 0.7.0 and seaborn \
 0.13.2 in shriii-validation, and so into the API image), only matplotlib imports it, for Image, PngImagePlugin, \
