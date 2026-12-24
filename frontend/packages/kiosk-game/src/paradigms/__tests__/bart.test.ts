@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../engine/content.ts';
 import {
@@ -24,8 +24,8 @@ describe('explosion schedules', () => {
     expect(() => assertSupportedDistribution(balloon)).not.toThrow();
   });
 
-  it('stratified points: one per stratum, within 1..max, deterministic by seed (property)', () => {
-    fc.assert(
+  it('stratified points: one per stratum, within 1..max, deterministic by seed (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1e6 }),
         fc.integer({ min: 1, max: 20 }),

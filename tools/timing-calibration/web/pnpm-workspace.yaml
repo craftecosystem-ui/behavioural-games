@@ -2,5 +2,7 @@
 # not a member of the repository workspace and keeps its own lockfile (run `pnpm install` from this
 # directory). The page runs on the kiosk under test, outside the product build.
 packages: []
+minimumReleaseAgeExclude:
+  - "vite@8.4.6"
 allowBuilds:
   esbuild: true

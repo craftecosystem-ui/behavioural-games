@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../engine/content.ts';
 import { levenshtein } from '../common.ts';
@@ -84,8 +84,8 @@ function mapForSeed(seed: number, level: 'L1' | 'L2' | 'L3' = 'L2'): RouteMap {
 }
 
 describe('shortest paths and tours', () => {
-  it('Dijkstra equals Floyd-Warshall on generated maps with random blocks (property)', () => {
-    fc.assert(
+  it('Dijkstra equals Floyd-Warshall on generated maps with random blocks (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 5000 }),
         fc.integer({ min: 0, max: 100 }),
@@ -119,8 +119,8 @@ describe('shortest paths and tours', () => {
     );
   });
 
-  it('optimal tour equals an independent product-graph search (property)', () => {
-    fc.assert(
+  it('optimal tour equals an independent product-graph search (property)', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 5000 }), (seed) => {
         const map = mapForSeed(seed);
         const t = optimalTour(new RouteGraph(map), map.start, map.errands, map.home);

@@ -195,7 +195,7 @@ parts:
     build-packages: [curl, ca-certificates]
     override-build: |
       set -eu
-      STEP_VERSION=0.31.0
+      STEP_VERSION=0.31.1
       base="https://github.com/smallstep/cli/releases/download/v${STEP_VERSION}"
       curl -fsSL -o step.tar.gz "${base}/step_linux_amd64.tar.gz"
       curl -fsSL -o checksums.txt "${base}/checksums.txt"

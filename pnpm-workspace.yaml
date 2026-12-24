@@ -3,30 +3,21 @@ packages:
   - "frontend/packages/*"
   - "contracts"
 # Transitive dependencies held on vulnerable lines by their parents (electron-builder, @electron/rebuild,
-# rimraf, jake, @ionic/utils-subprocess). glob 14 and minimatch 11 keep the named exports every consumer
-# uses. minimatch 3 and glob 7 are left alone: @electron/asar 3, dir-compare, rimraf 2 and glob 7 call
-# their default exports (see osv-scanner.toml). tar 8 keeps the promise create() and extract({ file })
-# that app-builder-lib calls, and node-gyp 13 is node-gyp 12 on tar 8 with a newer Node engine range.
+# rimraf, jake, @ionic/utils-subprocess, and app-builder-lib and electron-updater, which pin semver ~7.7.3).
+# glob 14 and minimatch 11 keep the named exports every consumer uses. minimatch 3 and glob 7 are left alone:
+# @electron/asar 3, dir-compare, rimraf 2 and glob 7 call their default exports (see osv-scanner.toml). tar 8
+# keeps the promise create() and extract({ file }) that app-builder-lib calls, and node-gyp 13 is node-gyp 12
+# on tar 8 with a newer Node engine range.
 overrides:
   "cross-spawn@>=7 <7.1.1": "7.1.2"
   "glob@>=9 <14.0.6": "14.0.9"
-  "minimatch@>=4 <11.0.8": "11.0.12"
+  "minimatch@>=4 <11.0.8": "11.0.22"
   "node-gyp@12": "13.2.0"
-  "tar@<8.0.2": "8.1.8"
+  "semver@>=7 <7.8.6": "7.8.6"
+  "tar@<8.0.2": "8.2.0"
 minimumReleaseAgeExclude:
-  - "tar@8.1.8"
-  - "@biomejs/biome@2.6.11"
-  - "@biomejs/cli-android-arm64@2.6.11"
-  - "@biomejs/cli-android-x64@2.6.11"
-  - "@biomejs/cli-darwin-arm64@2.6.11"
-  - "@biomejs/cli-darwin-x64@2.6.11"
-  - "@biomejs/cli-linux-arm64-musl@2.6.11"
-  - "@biomejs/cli-linux-arm64@2.6.11"
-  - "@biomejs/cli-linux-x64-musl@2.6.11"
-  - "@biomejs/cli-linux-x64@2.6.11"
-  - "@biomejs/cli-win32-arm64@2.6.11"
-  - "@biomejs/cli-win32-x64@2.6.11"
-  - lucide-react@1.91.0
+  - "tar@8.2.0"
+  - "vite@8.4.6"
 # Dependency build scripts are denied by default (pnpm 11+ supply-chain policy). Approve only what needs one:
 #   esbuild             postinstall verifies/links the platform binary used by Vite and the Electron main build.
 #   electron-winstaller install script only selects a 7-Zip binary for Squirrel.Windows installers; the kiosk
@@ -36,3 +27,10 @@ minimumReleaseAgeExclude:
 allowBuilds:
   esbuild: true
   electron-winstaller: false
+# pnpm 12.30 also asks before a dependency installs the `skills` it ships. pixi.js and @tanstack/react-table ship
+# some; nothing in this repository reads them, so both are denied.
+permissions:
+  "@tanstack/react-table":
+    skills: false
+  pixi.js:
+    skills: false

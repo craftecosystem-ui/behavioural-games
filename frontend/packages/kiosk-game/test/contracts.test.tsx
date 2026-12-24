@@ -3,7 +3,7 @@ import minimalSession from '@shriii/contracts/fixtures/sessions/minimal-session.
   type: 'json',
 };
 import { render, screen } from '@testing-library/react';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {
   abortReasonOf,
@@ -78,8 +78,8 @@ describe('toResponsePayload', () => {
     ).toThrow();
   });
 
-  it('keeps any signed latency valid and consistent with barge_in (property)', () => {
-    fc.assert(
+  it('keeps any signed latency valid and consistent with barge_in (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: -2000, max: 10000, noNaN: true }),
         fc.boolean(),

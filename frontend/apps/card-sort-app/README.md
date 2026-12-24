@@ -7,7 +7,7 @@ capture"). It never runs at a public kiosk: the registry entry
 record is sent with `site_mode: supervised`.
 
 Stack: Capacitor 9 + Vite + React 19 + TypeScript. Storage is SQLite on the tablet
-(`@capacitor-community/sqlite` 8.x, which its maintainers state works with Capacitor 9) and
+(`@capacitor-community/sqlite` 9, the release built for Capacitor 9) and
 IndexedDB in a browser build, which the tests and the Playwright smoke use. The tablet needs
 Android 8.0 (API level 26) or newer, the minimum Capacitor 9 supports.
 

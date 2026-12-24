@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { createSessionRng } from '../../../engine/rng.ts';
 import {
@@ -32,8 +32,8 @@ const bank = (m: RoadMap, n: string): 'n' | 's' =>
   (m.cells[n]?.row ?? 0) <= m.riverRow ? 'n' : 's';
 
 describe('Road Home maps (EPI-03, solver-verified)', { timeout: 60_000 }, () => {
-  it('errand maps: market north, home south, optimal tour within the fodder budget', () => {
-    fc.assert(
+  it('errand maps: market north, home south, optimal tour within the fodder budget', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 500 }), fc.constantFrom(9, 11, 13), (i, n) => {
         const { map, solution } = generateErrandMap(opts(n, 3), rng(i));
         expect(map.nodes).toHaveLength(n);
@@ -52,8 +52,8 @@ describe('Road Home maps (EPI-03, solver-verified)', { timeout: 60_000 }, () => 
     );
   });
 
-  it('fallen tree: a dirt road on the optimal route; the detour costs more but fits the fodder', () => {
-    fc.assert(
+  it('fallen tree: a dirt road on the optimal route; the detour costs more but fits the fodder', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 500 }), fc.constantFrom(9, 11, 13), (i, n) => {
         const { map, solution, event } = generateFallenTreeMap(opts(n, 1), rng(i));
         expect(event.blockedEdges).toHaveLength(1);
@@ -78,8 +78,8 @@ describe('Road Home maps (EPI-03, solver-verified)', { timeout: 60_000 }, () => 
     );
   });
 
-  it('flooded river: home unreachable by road; the ferry fallback reaches it within the fodder', () => {
-    fc.assert(
+  it('flooded river: home unreachable by road; the ferry fallback reaches it within the fodder', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 500 }), fc.constantFrom(9, 11, 13), (i, n) => {
         const { map, event } = generateFloodMap(opts(n, 0), rng(i));
         expect(new Set(event.blockedEdges)).toEqual(new Set(map.bridges));

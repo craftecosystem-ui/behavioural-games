@@ -1,6 +1,6 @@
 import { checkSessionSequence, type EventEnvelope, validateEvent } from '@shriii/contracts';
 import { validateEventEnvelope } from '@shriii/contracts/validators/event-envelope';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import type { Application, Container } from 'pixi.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createActor } from 'xstate';
@@ -94,7 +94,7 @@ function onboard(controller: SessionController): void {
 }
 
 describe('session statechart (KSK-02)', () => {
-  it('play is never reachable without CONSENT_GRANTED{tapConfirmed:true} (10k random sequences)', () => {
+  it('play is never reachable without CONSENT_GRANTED{tapConfirmed:true} (10k random sequences)', async () => {
     const timers = sessionTimersFromPlan(content.plan);
     const calibration = {
       level: 'L2',
@@ -127,7 +127,7 @@ describe('session statechart (KSK-02)', () => {
       { type: 'EXIT', erase: false },
       { type: 'CRASH' },
     );
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(eventArb, { maxLength: 30 }), (events) => {
         const actor = createActor(sessionMachine, {
           input: { timers, offerContactOptIn: true },

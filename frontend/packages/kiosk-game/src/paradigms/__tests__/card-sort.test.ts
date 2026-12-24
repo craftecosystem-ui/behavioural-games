@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../engine/content.ts';
 import {
@@ -40,8 +40,8 @@ const rec = (
 });
 
 describe('key cards and cards', () => {
-  it('key cards hold a permutation of the values on every dimension (property)', () => {
-    fc.assert(
+  it('key cards hold a permutation of the values on every dimension (property)', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 1e6 }), (i) => {
         const keys = makeKeyCards(rngFor(i));
         for (const d of DIMENSIONS) expect(keys.map((k) => k[d]).sort()).toEqual([0, 1, 2, 3]);
@@ -203,9 +203,9 @@ describe('classification', () => {
     ]);
   });
 
-  it('perseverative errors are a subset of errors; simple parity rule never flags correct sorts (property)', () => {
+  it('perseverative errors are a subset of errors; simple parity rule never flags correct sorts (property)', async () => {
     const piles: Pile[] = ['pile_1', 'pile_2', 'pile_3', 'pile_4'];
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1e6 }),
         fc.array(fc.option(fc.constantFrom(...piles), { nil: null }), {

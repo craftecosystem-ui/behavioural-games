@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../engine/content.ts';
 import { ParadigmConfigError, ParadigmStateError } from '../common.ts';
@@ -29,9 +29,9 @@ describe('delay ladder', () => {
     expect([...ladder.plan].sort()).toEqual([1, 1, 2, 2, 4, 4, 8, 8]);
   });
 
-  it('is deterministic by seed and stays inside its bracket (property)', () => {
+  it('is deterministic by seed and stays inside its bracket (property)', async () => {
     const cfg = delayLadderConfig(won);
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 100_000 }),
         fc.array(fc.boolean(), { minLength: 8, maxLength: 8 }),

@@ -5,7 +5,7 @@ description = "SHRIII per-SKU timing calibration (ENG-01/ENG-02): photodiode, so
 requires-python = ">=3.13"
 dependencies = [
   "numpy>=2.5.5",
-  "PyYAML>=6.0.4",
+  "PyYAML>=6.0.5",
   "jsonschema>=4.26.0",
 ]
 
@@ -13,7 +13,7 @@ dependencies = [
 shriii-timing = "shriii_timing.cli:main"
 
 [dependency-groups]
-dev = ["pytest>=9.2.0", "ruff>=0.17.7", "mypy>=2.4.1", "types-PyYAML", "types-jsonschema"]
+dev = ["pytest>=9.2.0", "ruff>=0.17.8", "mypy>=2.5.0", "types-PyYAML", "types-jsonschema"]
 
 [build-system]
 requires = ["hatchling>=1.33.0"]

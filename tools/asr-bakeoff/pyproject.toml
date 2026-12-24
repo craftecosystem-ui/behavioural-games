@@ -5,7 +5,7 @@ description = "SHRIII closed-vocabulary ASR bake-off harness (VOX-06): engines x
 requires-python = ">=3.13"
 dependencies = [
   "numpy>=2.5.5",
-  "PyYAML>=6.0.4",
+  "PyYAML>=6.0.5",
   "jsonschema>=4.26.0",
   "referencing>=0.37.0",
   "psutil>=7.2.2",
@@ -25,8 +25,8 @@ shriii-asr-bakeoff = "shriii_asr_bakeoff.cli:main"
 [dependency-groups]
 dev = [
   "pytest>=9.2.0",
-  "ruff>=0.17.7",
-  "mypy>=2.4.1",
+  "ruff>=0.17.8",
+  "mypy>=2.5.0",
   "types-PyYAML",
   "types-psutil",
   "sherpa-onnx>=2.0.4",

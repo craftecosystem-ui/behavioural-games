@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { ParadigmConfigError, ParadigmStateError } from '../common.ts';
 import {
@@ -60,8 +60,8 @@ describe('uniform faces', () => {
 });
 
 describe('PrivateReportTrial (integrity_dice_mode = a)', () => {
-  it('never retains the true roll: it reaches only the render callback (property)', () => {
-    fc.assert(
+  it('never retains the true roll: it reaches only the render callback (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 0xfffffff0 }),
         fc.integer({ min: 1, max: 6 }),

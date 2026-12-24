@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../engine/content.ts';
 import { ParadigmConfigError, ParadigmStateError } from '../common.ts';
@@ -52,8 +52,8 @@ describe('partner policies', () => {
     });
     expect(err.intendedTokens).toBe(ok.intendedTokens);
   });
-  it('decisions are deterministic by seed (property)', () => {
-    fc.assert(
+  it('decisions are deterministic by seed (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 0, max: 1e6 }),
         fc.constantFrom(
@@ -72,10 +72,10 @@ describe('partner policies', () => {
 });
 
 describe('round plans', () => {
-  it('reads Share-the-Pot counts from the config and satisfies them for every seed (property)', () => {
+  it('reads Share-the-Pot counts from the config and satisfies them for every seed (property)', async () => {
     const opts = sharePotPlanOptions(sharePot);
     expect(opts).toEqual({ rounds: 8, freeRiderRounds: 3, errorRounds: 1, errorWindow: [4, 6] });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 1e6 }), (s) => {
         const plan = buildRoundPlan(opts, rngFor(s));
         expect(plan).toHaveLength(8);
@@ -125,8 +125,8 @@ describe('accounting in whole pictured tokens', () => {
       partnerRoundTotal: 16,
     });
   });
-  it('conserves tokens for any multiplier (property)', () => {
-    fc.assert(
+  it('conserves tokens for any multiplier (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.integer({ min: 1, max: 20 }),
         fc.nat(),

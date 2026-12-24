@@ -3,7 +3,7 @@
  * (blinks, saccades, visemes), the expression state machine (incl. the Stall anger ladder), cloth
  * secondary motion and cloth colour variants.
  */
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { appearanceFor, CLOTH_COLOURWAYS, VILLAGERS, withCloth } from '../appearance.ts';
 import { ANGER_LEVELS, EXPRESSION_LIST, EXPRESSIONS } from '../expressions.ts';
@@ -70,8 +70,8 @@ describe('kinematics', () => {
     expect(segmentOf(limbDirection(-1, 0.6, 0), theta).depth).toBeGreaterThan(0);
   });
 
-  it('body-frame transforms are inverse of each other', () => {
-    fc.assert(
+  it('body-frame transforms are inverse of each other', async () => {
+    await fc.assert(
       fc.property(
         fc.constantFrom(-1 as const, 1 as const),
         fc.double({ min: -1, max: 3, noNaN: true }),
@@ -106,8 +106,8 @@ describe('kinematics', () => {
     expect(hanging.x).toBeLessThan(-0.99); // forearm points to the body centre
   });
 
-  it('retargeted arms look the same on screen in any view', () => {
-    fc.assert(
+  it('retargeted arms look the same on screen in any view', async () => {
+    await fc.assert(
       fc.property(
         fc.double({ min: 0.1, max: 2.6, noNaN: true }),
         fc.double({ min: -0.2, max: 0.6, noNaN: true }),

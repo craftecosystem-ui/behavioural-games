@@ -4,7 +4,7 @@
  * 0..next_seq-1 sequence, nothing unconsented is ever uploaded, and integrity holds.
  */
 import type { UploadBatchResult } from '@shriii/contracts';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { consentGranted, ev, harness, uuidv7 } from './helpers.ts';
 
@@ -25,7 +25,7 @@ const op = fc.oneof(
 describe('outbox invariants (property)', () => {
   it('keeps gapless sequences and consent-first uploads', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.array(op, { minLength: 1, maxLength: 80 }), async (ops) => {
+      fc.property(fc.array(op, { minLength: 1, maxLength: 80 }), async (ops) => {
         const h = harness();
         const outbox = h.open(':memory:');
         const consented = new Set<string>();

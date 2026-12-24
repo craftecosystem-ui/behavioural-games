@@ -84,7 +84,7 @@ def _model(name: ModelName, seed: int) -> tuple[Any, dict[str, list[Any]]]:
             Pipeline([*pre, ("model", RandomForestRegressor(n_estimators=200, random_state=seed, n_jobs=1))]),
             {"model__max_depth": [3, 6, None], "model__min_samples_leaf": [5, 20]},
         )
-    from xgboost import XGBRegressor  # noqa: PLC0415 - heavy, loaded on demand
+    from xgboost.sklearn import XGBRegressor  # noqa: PLC0415 - heavy, loaded on demand
 
     return (
         Pipeline([*pre, ("model", XGBRegressor(n_estimators=200, random_state=seed, n_jobs=1, verbosity=0))]),

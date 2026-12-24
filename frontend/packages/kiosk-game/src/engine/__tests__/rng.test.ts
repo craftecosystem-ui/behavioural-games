@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { canonicalJson, sha256Hex } from '../../logging/hash.ts';
 import {
@@ -21,8 +21,8 @@ describe('PCG32', () => {
     expect(out).toEqual(['a15c02b7', '7b47f409', 'ba1d3330', '83d2f293', 'bfa4784b', 'cbed606e']);
   });
 
-  it('is deterministic for a seed and stream name', () => {
-    fc.assert(
+  it('is deterministic for a seed and stream name', async () => {
+    await fc.assert(
       fc.property(seedArb, fc.stringMatching(/^[a-z_]{1,12}$/), (seed, name) => {
         const a = createSessionRng(seed).stream(name);
         const b = createSessionRng(seed).stream(name);

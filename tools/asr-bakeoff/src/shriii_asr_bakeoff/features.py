@@ -46,7 +46,7 @@ def log_mel(
     idx = np.arange(win)[None, :] + hop * np.arange(n)[:, None]
     frames = y[idx] * np.hamming(win)[None, :]
     power = np.abs(np.fft.rfft(frames, n=n_fft)) ** 2
-    mel = power @ mel_filterbank(n_mels, n_fft).T
+    mel: F64 = power @ mel_filterbank(n_mels, n_fft).T
     return np.log(np.maximum(mel, 1e-10))
 
 

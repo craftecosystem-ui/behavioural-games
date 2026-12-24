@@ -7,7 +7,7 @@ import {
 } from '@shriii/contracts';
 import { validateUploadBatch } from '@shriii/contracts/validators/upload-batch';
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { afterEach, describe, expect, it } from 'vitest';
 import { sha256Canonical } from '../hash.ts';
 import { DexieOutbox } from '../outbox/dexie-outbox.ts';
@@ -310,7 +310,7 @@ for (const [name, make] of Object.entries(factories)) {
 
     it('allocates gapless seq under concurrent raw appends', async () => {
       await fc.assert(
-        fc.asyncProperty(fc.integer({ min: 1, max: 40 }), async (n) => {
+        fc.property(fc.integer({ min: 1, max: 40 }), async (n) => {
           const outbox = make();
           const sid = uuidv7();
           const seqs = await Promise.all(

@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../engine/content.ts';
 import { ParadigmConfigError } from '../common.ts';
@@ -39,9 +39,9 @@ describe('go/no-go streams', () => {
     expect(resolveNogoCount(m)).toBe(11);
   });
 
-  it('is deterministic by seed and satisfies counts, run limit and jitter bounds (property)', () => {
+  it('is deterministic by seed and satisfies counts, run limit and jitter bounds (property)', async () => {
     const opts = goNoGoBlockOptions(dontTap, 'L2', { trials: 36, phase: 'main' });
-    fc.assert(
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 1_000_000 }), (i) => {
         const a = buildGoNoGoStream(opts, rngFor(i));
         const b = buildGoNoGoStream(opts, rngFor(i));
@@ -147,8 +147,8 @@ describe('tap classification table', () => {
     expect(c.unneededCount).toBe(1);
   });
 
-  it('counts every tap class consistently (property)', () => {
-    fc.assert(
+  it('counts every tap class consistently (property)', async () => {
+    await fc.assert(
       fc.property(
         fc.array(
           fc.record({ tMs: fc.double({ min: 0, max: 3000, noNaN: true }), onTarget: fc.boolean() }),

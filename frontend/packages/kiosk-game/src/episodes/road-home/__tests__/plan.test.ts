@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../../engine/content.ts';
 import { createSessionRng } from '../../../engine/rng.ts';
@@ -65,8 +65,8 @@ describe('Road Home plan (ENG-09, EPI-03)', { timeout: 60_000 }, () => {
     }
   });
 
-  it('places the unannounced reversal inside the context-shift window at the first reversed fork', () => {
-    fc.assert(
+  it('places the unannounced reversal inside the context-shift window at the first reversed fork', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 400 }), (seed) => {
         const p = plan(seed);
         const [w0, w1] = config.context_shift?.window ?? [0, 0];
@@ -97,8 +97,8 @@ describe('Road Home plan (ENG-09, EPI-03)', { timeout: 60_000 }, () => {
     );
   });
 
-  it('scripts the fodder partner: cooperative baseline, free riders with follow-up rounds, one error', () => {
-    fc.assert(
+  it('scripts the fodder partner: cooperative baseline, free riders with follow-up rounds, one error', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 400 }), (seed) => {
         const rounds = plan(seed).trials.flatMap((t) => (t.kind === 'fuel_round' ? [t.round] : []));
         expect(rounds[0]?.partnerType).toBe('cooperative');

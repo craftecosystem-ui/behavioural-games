@@ -1,4 +1,4 @@
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { loadGameContent } from '../../engine/content.ts';
 import { ParadigmStateError } from '../common.ts';
@@ -74,8 +74,8 @@ describe('state model and rules', () => {
 
 describe('BFS solver', () => {
   const states36 = allStates(SOLVABLE_CAPACITIES);
-  it('is optimal against brute-force iterative deepening (property)', () => {
-    fc.assert(
+  it('is optimal against brute-force iterative deepening (property)', async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 35 }), fc.integer({ min: 0, max: 35 }), (a, b) => {
         const s = states36[a] as TowerState;
         const g = states36[b] as TowerState;
