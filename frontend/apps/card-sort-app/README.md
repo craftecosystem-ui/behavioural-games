@@ -95,6 +95,11 @@ runs `cap add android`, `scripts/prepare-android.mjs` for the camera permission 
 `allowBackup=false`, `cap sync`, then `./gradlew assembleDebug`). The workflow uploads an
 unsigned debug APK as an artifact. The Capacitor 9 CLI needs Node 24 or newer, and the generated
 project builds with Android Gradle Plugin 9.4.1, Gradle 9.8.2 and JDK 21 against API level 37.
+CI installs that JDK from Amazon Corretto (`distribution: corretto`). Eclipse Temurin served it until
+24 December 2026, when Adoptium took `api.adoptium.net` offline during a security incident and every
+Temurin setup failed. Corretto publishes 17, 21, 25 and 27 for every platform the org's runners use,
+and `setup-java` stops when Corretto's index has no checksum for an archive, where for Zulu it skips
+the check.
 
 Capacitor 9's generated `MainActivity` draws the app edge to edge on every Android version, and
 its System Bars plugin then keeps the WebView clear of the status and navigation bars only while
