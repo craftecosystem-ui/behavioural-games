@@ -17,11 +17,12 @@ async function shot(page: Page, name: string, fullPage = true): Promise<void> {
   if (process.env.ADMIN_SHOTS === '0') return;
   // Sticky shell elements would repeat mid-image in a full-page capture taken while scrolled.
   if (fullPage) await page.evaluate(() => window.scrollTo(0, 0));
-  await page.locator('[data-sonner-toast]').evaluateAll((els) => {
-    for (const el of els) el.remove();
-  });
   await page.waitForTimeout(400);
-  await page.screenshot({ path: `${SHOTS}${name}${ROUND}.png`, fullPage });
+  await page.screenshot({
+    path: `${SHOTS}${name}${ROUND}.png`,
+    fullPage,
+    style: '[data-sonner-toaster] { visibility: hidden !important; }',
+  });
 }
 
 function toneWav(amplitude: number, seconds: number, fs = 48000): Buffer {
