@@ -182,7 +182,7 @@
     ]
   },
   "timeline": {
-    "label": "Build so far: plan and wave 1, wave 2, the live pilot, hardening, the t3.small host, then Stage 1 in the field",
+    "label": "Build so far: plan and wave 1, wave 2 with the live pilot, the admin console on a t3.small, Node 26 with Python 3.15, the December audit fixes live, then Stage 1 in the field",
     "items": [
       {
         "date": "21 Oct",
@@ -191,23 +191,23 @@
       },
       {
         "date": "22 Oct",
-        "title": "Wave 2",
-        "sub": "Both pathways end to end"
-      },
-      {
-        "date": "22 Oct",
-        "title": "Live pilot",
-        "sub": "Vercel, EC2, Supabase"
-      },
-      {
-        "date": "1 Nov",
-        "title": "Hardening",
-        "sub": "Dependabot, pinned actions"
+        "title": "Wave 2, live",
+        "sub": "Both pathways, first pilot"
       },
       {
         "date": "2 Nov",
         "title": "Admin + t3.small",
-        "sub": "Migration 0008, caps",
+        "sub": "Migration 0008, caps"
+      },
+      {
+        "date": "13 Dec",
+        "title": "New runtimes",
+        "sub": "Node 26, Python 3.15"
+      },
+      {
+        "date": "21 Dec",
+        "title": "Audit fixes live",
+        "sub": "Study scope, kiosk key",
         "now": true
       },
       {

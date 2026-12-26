@@ -5,7 +5,7 @@
 
 # Build status
 
-**As of 2026-11-04 (`main` at `b142b4c`, PR #10).** Both pathways play end to end in the browser kiosk and the
+**As of 2026-12-26 (`main` at `c58bae7`, PR #18).** Both pathways play end to end in the browser kiosk and the
 Electron runtime: attract, onboarding, Pathway A (three episodes) or Pathway B (carousel of micro-games), report,
 survey and farewell. Events reach the API and the scoring jobs run. The production pilot is live on synthetic
 data only. Nothing is validated on real participants yet: every scientific output is research-only, and player
@@ -13,7 +13,7 @@ reports stay behind the release gate (fail closed).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="readme-kit/assets/timeline-dark.svg">
-  <img src="readme-kit/assets/timeline-light.svg" width="100%" alt="Build so far: plan and wave 1, wave 2, the live pilot, hardening, the t3.small host, then Stage 1 in the field">
+  <img src="readme-kit/assets/timeline-light.svg" width="100%" alt="Build so far: plan and wave 1, wave 2 with the live pilot, the admin console on a t3.small, Node 26 with Python 3.15, the December audit fixes live, then Stage 1 in the field">
 </picture>
 
 ## Since 2026-10-22
@@ -24,6 +24,14 @@ reports stay behind the release gate (fail closed).
 | #8 | 2026-11-01 | Dependabot replaces Renovate (which never ran): npm, uv, GitHub Actions, Docker, Compose and OpenTofu, weekly, grouped, 7-day soak, 30 days for majors |
 | #9 | 2026-11-02 | Console, kiosk fallback screens and card-sort staff screens follow the field-repo frontend rules (purple-700 action colour, island nav, `ActionGroup`, axe-clean contrast in light and dark); migration `0008` and the admin routes behind every console control: signed kiosk remote commands, users and grants, policy signing, retention policy and legal holds, content-line ITC sign-off, audio takes, game drafts; kiosks pin the release-pack key and fall silent while locked |
 | #10 | 2026-11-02 | EC2 host moves from t3.medium to t3.small with compose memory caps (api 700m, worker 600m, caddy 128m) and a 2 GiB swapfile in user data |
+| #11 | 2026-11-04 | The README and every document on the shared README kit, with its own CI check |
+| #12 | 2026-12-12 | The move to the `craftecosystem-ui` organisation: image names, the trust of the ECR push role, clone address and badges |
+| #13 | 2026-12-12 | Vulnerable dependencies upgraded; the OSV scan runs again |
+| #14 | 2026-12-12 | Every dependency at its latest release, on Node 26, Python 3.15 and R 4.6.2 |
+| #15 | 2026-12-19 | Audit fixes: study scope is checked on erasure, linking, report withdrawal and jobs; a staff token follows its account, so disabling an account or changing its roles acts at once; the kiosk refuses a weakly protected device key unless its disk is encrypted; the console sends its own CSP and HSTS |
+| #16 | 2026-12-24 | Dependencies at their latest releases again (uv 0.14, pnpm 12.30, fast-check 5); the traces of the web suites no longer overwrite each other |
+| #17 | 2026-12-24 | The two OSV exceptions name single advisories (glob 7, Pillow 13.0.0) and expire on 2027-01-23 |
+| #18 | 2026-12-24 | The card-sort Android build takes JDK 21 from Amazon Corretto |
 
 Feature IDs refer to [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md). Binding rules are in
 [`BUILD_DECISIONS.md`](BUILD_DECISIONS.md) and the layout is in [`ARCHITECTURE.md`](ARCHITECTURE.md).
@@ -166,7 +174,7 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
 **Verified by tests and CI (engineering correctness):**
 
 - Event contracts: kiosk and server validate the same fixtures; every bot session event passes the strict validator, `seq` is gapless.
-- Kiosk -> API: 963 of 963 events accepted in CI, event ids match the kiosk outbox, session closes as completed.
+- Kiosk -> API: the server holds every kiosk event in CI (1,167 of 1,167 on 2026-12-24), event ids match the kiosk outbox, session closes as completed.
 - Session budgets: both pathways complete within the 900 s cap in CI bot runs (Pathway A ceilings 865 s, Pathway B 890 s).
 - Scoring formulas, dictionary integrity, scheduler constraints, content budgets, erasure and retention, RBAC.
 - Parameter recovery on simulated players (`stats/simulator`), including the demo pipeline end to end.
@@ -189,7 +197,7 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
   hard caps (Don't-Tap ran 173 s against a 108 s cap), so cap enforcement must be checked on kiosk hardware.
 - **Native-speaker recordings pending.** No recorded voice manifest is bundled; the kiosk runs the silent voice.
   Weighing Post lines, the form-specific new-rule line and the optional Road Home hint lines are still missing from `content/i18n/lines.yaml`.
-- **Translations are machine drafts pending native review.** hi-IN, mr-IN and ta-IN are LLM-assisted drafts
+- **Translations are machine drafts pending native review.** hi-IN, mr-IN and ta-IN are machine drafts
   (`draft_machine_needs_native_review`); back-translations must be redone independently.
 - **Composure accuracy slope has no signal on Pathway A** (`no_reliable_signal`, `docs/science/indicator-review.md`).
 - **Ingestion p95 is above the ING-02 target.** Target p95 < 300 ms per 500-event batch at 50 kiosks; measured
@@ -201,13 +209,14 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
 - **Art and content:** the Steady Hands lit-lamp glow washes the frame
   (measurement owners to decide); wave 2 screenshots under `docs/screenshots/wave2` were not regenerated (wave 3 storyboard is current).
 - **Production pilot deployment, synthetic data only.** <https://behavioural-games.vercel.app> (Vercel) serves the
-  web app against the FastAPI backend and worker on one EC2 t3.small (`docs/deploy/aws-ec2.md`, image `1c2c87c`,
+  web app against the FastAPI backend and worker on one EC2 t3.small (`docs/deploy/aws-ec2.md`, image `578b408`,
   migration `0008`) and Supabase Postgres 17 on the Pro plan with an 8 GB disk (`docs/deploy/supabase.md`). Staff sign in with password accounts
   (`AUTH_MODE=local`); Google sign-in is built but stays off until a Google OAuth client id is configured. The
   public `/kiosk` never uploads. The database holds only synthetic studies. An unexplained read-only incident at
   about 838 MB on 2026-10-22 (far below the 8 GB disk) is still open. No kiosk fleet, Ubuntu Core image rollout or
   OTA ring has run outside CI. Preview deployments stay on the in-app demo API.
-
+- **`main` is ahead of the pilot.** The dependency upgrades of 24 December are built as images (`45c951a`) but not
+  deployed; the API they serve is the same (`openapi.json` on `main` equals the live one).
 - **Electron 46 removes the synchronous `safeStorage` calls** the kiosk outbox key store uses (`loadOrCreateKek` in
   `frontend/apps/kiosk-electron/src/main/index.ts`); Electron 45 deprecates them. The async API reports availability
   differently on keyring-less Linux, so the move must keep existing device KEKs readable under their stored protection
@@ -231,15 +240,16 @@ evidence pack and IEC approval in [`governance/`](governance/README.md) first.
   match the Ubuntu Core 24 model. PostgreSQL stays on 18 in CI and compose although 19 is out: the major follows the
   managed database (PLT-08).
 
-## Live checks (2026-11-04)
+## Live checks (2026-12-26)
 
 | Check | Result |
 |---|---|
-| `https://behavioural-games.vercel.app/`, `/login`, `/kiosk` | 200 |
-| `/readyz` through Vercel and directly on the EC2 host | 200, `{"database":"ok","identity_database":"ok","migration":"0008"}` |
-| Running images | api and worker `1c2c87c` (PR #9), both healthy, up 2 days |
-| Host memory (t3.small, 1.9 GiB) | api 206 MiB of 700, worker 143 MiB of 600, caddy 13 MiB of 128; 1.0 GiB available, swap 16 KiB used, load 0.03 |
-| Scheduled CI on `main` | Nightly simulation, OSV-Scanner, Load test, Measurement science and CodeQL all green on 2 to 4 Nov |
+| `https://behavioural-games.vercel.app/`, `/login`, `/kiosk`, `/research`, `/admin` | 200 |
+| `/readyz` through Vercel and directly on the EC2 host | 200, `{"status":"ok","checks":{"database":"ok","identity_database":"ok","migration":"0008"}}` |
+| Deployed images | api and worker `578b408` (PR #15), deployed on 2026-12-21 |
+| API contract | the live `/openapi.json` equals `backend/api/openapi.json` on `main`: 142 paths, 166 operations |
+| Host memory (t3.small, 1.9 GiB), measured on 2026-11-04 | api 206 MiB of 700, worker 143 MiB of 600, caddy 13 MiB of 128; 1.0 GiB available, swap 16 KiB used, load 0.03 |
+| CI on `main` | every workflow green on `c58bae7`; the scheduled simulation, OSV scan, load test and measurement-science runs green on 25 December |
 
 ## How to run
 

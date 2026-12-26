@@ -175,11 +175,11 @@ been collected.
 | `/research`, `/admin` | The role- and study-scoped consoles, served by the API through a server-side proxy, so the browser only talks to the Vercel origin |
 | `/kiosk` | The kiosk game as a public demonstration. It never uploads: the public site is not a registered kiosk |
 
-| Piece | Where | State on 4 Nov 2026 |
+| Piece | Where | State on 26 Dec 2026 |
 |---|---|---|
 | Console | Vercel project `behavioural-games` | `main` deploys production, except pushes that change only docs; previews use the in-app demo API and never reach production |
-| API, worker, Caddy | EC2 `t3.small`, `ap-south-1`, 2 GiB swapfile | image `1c2c87c`; api 206 MiB of a 700 MiB cap, worker 143 of 600, caddy 13 of 128 |
-| Research DB and identity vault | Supabase Pro, Mumbai, PostgreSQL 17 | research migration `0008`, identity `i0002`; `/readyz` reports both databases ok |
+| API, worker, Caddy | EC2 `t3.small`, `ap-south-1`, 2 GiB swapfile | image `578b408`, deployed on 21 December; memory caps api 700 MiB, worker 600, caddy 128 |
+| Research DB and identity vault | Supabase Pro, Mumbai, PostgreSQL 17 | research migration `0008`, identity `i0002`; `/readyz` reports both databases ok. A push to `main` builds new images but never deploys them |
 
 Deployment, operations and secrets: [`docs/deploy/aws-ec2.md`](docs/deploy/aws-ec2.md) and
 [`docs/deploy/supabase.md`](docs/deploy/supabase.md).
@@ -193,8 +193,8 @@ Deployment, operations and secrets: [`docs/deploy/aws-ec2.md`](docs/deploy/aws-e
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,react,vite,nextjs,tailwind,electron,py,fastapi,postgres,r,docker,aws,supabase,vercel,githubactions&theme=dark&perline=15">
-    <img src="https://skillicons.dev/icons?i=ts,react,vite,nextjs,tailwind,electron,py,fastapi,postgres,r,docker,aws,supabase,vercel,githubactions&theme=light&perline=15" alt="TypeScript, React, Vite, Next.js, Tailwind, Electron, Python, FastAPI, Postgres, R, Docker, AWS, Supabase, Vercel, GitHub Actions">
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts%2Creact%2Cvite%2Cnextjs%2Ctailwind%2Celectron%2Cpy%2Cfastapi%2Cpostgres%2Cr%2Cdocker%2Caws%2Csupabase%2Cvercel%2Cgithubactions&theme=dark&perline=15">
+    <img src="https://skillicons.dev/icons?i=ts%2Creact%2Cvite%2Cnextjs%2Ctailwind%2Celectron%2Cpy%2Cfastapi%2Cpostgres%2Cr%2Cdocker%2Caws%2Csupabase%2Cvercel%2Cgithubactions&theme=light&perline=15" alt="TypeScript, React, Vite, Next.js, Tailwind, Electron, Python, FastAPI, Postgres, R, Docker, AWS, Supabase, Vercel, GitHub Actions">
   </picture>
 </p>
 
@@ -235,7 +235,7 @@ matches them), and PostgreSQL 18 for the API and the database suites.
 
    ```bash
    cp infra/compose/.env.example .env && cp infra/compose/.env.example infra/compose/.env
-   pnpm db:up                                              # PostgreSQL 18 in Docker
+   pnpm db:up                                              # PostgreSQL 18 in Docker, port 5432
    uv run shriii-api migrate && uv run shriii-api seed --demo
    uv run shriii-api serve                                 # :8000
    uv run shriii-api worker
@@ -325,7 +325,7 @@ says why each one must be at the root.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme-kit/assets/timeline-dark.svg">
-  <img src="docs/readme-kit/assets/timeline-light.svg" width="100%" alt="Build so far: plan and wave 1, wave 2, the live pilot, hardening, the t3.small host, then Stage 1 in the field">
+  <img src="docs/readme-kit/assets/timeline-light.svg" width="100%" alt="Build so far: plan and wave 1, wave 2 with the live pilot, the admin console on a t3.small, Node 26 with Python 3.15, the December audit fixes live, then Stage 1 in the field">
 </picture>
 
 Both pathways play end to end and every scoring job runs, but **nothing is validated on people yet**: every
