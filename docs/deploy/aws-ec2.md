@@ -6,13 +6,23 @@ region ([supabase.md](supabase.md)). Images are built by GitHub Actions, pushed 
 instance pulls from ECR with its instance role. Every secret
 lives in AWS SSM Parameter Store; none is in this repository, in an image, or in user data.
 
+Names in angle brackets stand for values that are looked up, not written here:
+
+| Placeholder | Where it comes from |
+|---|---|
+| `<instance id>`, `<elastic ip>` | `aws ec2 describe-instances --region ap-south-1 --filters Name=tag:Name,Values=shriii-backend --query 'Reservations[].Instances[].[InstanceId,PublicIpAddress]' --output text` |
+| `<api host>` | the Elastic IP with hyphens instead of dots, then `.sslip.io` |
+| `<account id>` | `aws sts get-caller-identity --query Account --output text` |
+| `<project ref>` | `supabase projects list` |
+| `<vercel team>` | the scope of the Vercel project, shown by `vercel teams ls` |
+
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#F2E9FE","primaryTextColor":"#1E1B2E","primaryBorderColor":"#9148D2","secondaryColor":"#FAEECD","secondaryTextColor":"#1E1B2E","secondaryBorderColor":"#CD9200","tertiaryColor":"#F3F1FA","tertiaryTextColor":"#1E1B2E","tertiaryBorderColor":"#A7A3BC","mainBkg":"#F2E9FE","nodeBorder":"#9148D2","nodeTextColor":"#1E1B2E","lineColor":"#AA69E9","textColor":"#857F9E","edgeLabelBackground":"#F9F5FF","clusterBkg":"#F9F5FF","clusterBorder":"#D6B6FB","titleColor":"#762CB1","noteBkgColor":"#FAEECD","noteTextColor":"#1E1B2E","noteBorderColor":"#CD9200","actorBkg":"#F2E9FE","actorBorder":"#9148D2","actorTextColor":"#1E1B2E","actorLineColor":"#AA69E9","signalColor":"#AA69E9","signalTextColor":"#857F9E","labelBoxBkgColor":"#F2E9FE","labelBoxBorderColor":"#9148D2","labelTextColor":"#1E1B2E","loopTextColor":"#857F9E","activationBkgColor":"#E7D5FE","activationBorderColor":"#9148D2","sequenceNumberColor":"#FFFFFF","transitionColor":"#AA69E9","transitionLabelColor":"#857F9E","stateLabelColor":"#1E1B2E","stateBkg":"#F2E9FE","compositeBackground":"#F9F5FF","compositeTitleBackground":"#F2E9FE","attributeBackgroundColorOdd":"#FFFFFF","attributeBackgroundColorEven":"#F9F5FF","relationColor":"#AA69E9","relationLabelBackground":"#F9F5FF","relationLabelColor":"#1E1B2E"}}}%%
-flowchart LR
+flowchart TB
   BR["Browser"] --> V["Vercel console<br/>behavioural-games.vercel.app"]
   V -->|"server-side rewrite /api/v1/*"| C
   K["Kiosks<br/>device tokens"] --> C
-  subgraph EC2["EC2 t3.small · ap-south-1 · 52-66-109-32.sslip.io"]
+  subgraph EC2["EC2 t3.small · ap-south-1"]
     C["Caddy :443<br/>TLS, HSTS, size limits"]
     A["api :8000<br/>FastAPI, ENV=prod"]
     W["worker<br/>Postgres job queue"]
@@ -37,13 +47,13 @@ flowchart LR
 
 | Item | Value |
 |---|---|
-| API base URL | `https://52-66-109-32.sslip.io` (`/healthz`, `/readyz`, `/api/v1/...`, `/docs`) |
-| Instance | `i-0fb9646b9ad18744b`, `shriii-backend`, t3.small (2 vCPU, 2 GiB, CPU credits `unlimited`), Ubuntu 24.04 LTS, 30 GB gp3 (encrypted), 2 GiB swapfile, IMDSv2 only |
-| Elastic IP | `52.66.109.32` (hostname `52-66-109-32.sslip.io` via sslip.io wildcard DNS) |
+| API base URL | `https://<api host>` (`/healthz`, `/readyz`, `/api/v1/...`, `/docs`) |
+| Instance | `shriii-backend`, t3.small (2 vCPU, 2 GiB, CPU credits `unlimited`), Ubuntu 24.04 LTS, 30 GB gp3 (encrypted), 2 GiB swapfile, IMDSv2 only |
+| Elastic IP | one, so the address survives a stop and start; its hostname comes from the wildcard DNS of sslip.io |
 | Security group | `shriii-backend`: 80/443 TCP and 443 UDP from `0.0.0.0/0` and `::/0`; 22 from the operator IP only |
 | IAM | role and instance profile `shriii-backend-ec2`: `ssm:GetParameter(s)`/`GetParametersByPath` on `/shriii/prod/*`, `kms:Decrypt` on the `aws/ssm` key via SSM only, `AmazonSSMManagedInstanceCore`, ECR pull on the two backend repositories |
-| Key pair | `shriii-backend` (ed25519); private key only on the operator machine at `~/.ssh/shriii-backend.pem` |
-| Images | `ghcr.io/craftecosystem-ui/behavioural-games-api` and `-worker` (private until made public in the GitHub UI), mirrored to `626159998512.dkr.ecr.ap-south-1.amazonaws.com/shriii/behavioural-games-api` and `-worker`; tags `<commit sha>` and `latest` |
+| Key pair | `shriii-backend` (ed25519); private key only on the operator machine |
+| Images | `ghcr.io/craftecosystem-ui/behavioural-games-api` and `-worker` (private until made public in the GitHub UI), mirrored to `<account id>.dkr.ecr.ap-south-1.amazonaws.com/shriii/behavioural-games-api` and `-worker`; tags `<commit sha>` and `latest` |
 | CI to AWS | GitHub OIDC provider + role `shriii-gha-ecr-push` (trusts only `refs/heads/main` of this repository; push to the two ECR repositories only). No AWS keys in GitHub. |
 | Files on the host | `/opt/shriii/src` (shallow checkout; only `infra/ec2` is used), `/etc/shriii/deploy.env` (`SITE_HOST`, `IMAGE_TAG`), `/etc/shriii/api.env` (secrets, root 0600) |
 | Tags | every AWS resource carries `Project=shriii-kiosk-games` |
@@ -72,11 +82,11 @@ every key is supplied.
 **CORS.** Browsers normally never call this host directly: the web app proxies `/api/v1/*` server side
 ([Web app on Vercel](#web-app-on-vercel)), so every browser request is same-origin and CORS does not apply. For
 direct calls the API still allows exactly `API_CORS_ORIGINS=https://behavioural-games.vercel.app` plus
-`API_CORS_ORIGIN_REGEX=https://behavioural-games-[a-z0-9-]+-cxacraftecosystem-8028s-projects\.vercel\.app`,
+`API_CORS_ORIGIN_REGEX=https://behavioural-games-[a-z0-9-]+-<vercel team>\.vercel\.app`,
 which matches only this team's preview URLs (`behavioural-games-<hash>-…` and `behavioural-games-git-<branch>-…`).
 Starlette full-matches the pattern, so suffixes such as `….vercel.app.evil.example` are refused
 (`backend/api/tests/test_prod_cors.py`). One gap remains: another Vercel team could name a project
-`behavioural-games-x-cxacraftecosystem-8028s-projects` and get a matching production URL. Auth uses bearer
+`behavioural-games-x-<vercel team>` and get a matching production URL. Auth uses bearer
 tokens, not cookies, so a matching origin still cannot ride a user's session. Add a custom domain to
 `API_CORS_ORIGINS` when one exists.
 
@@ -90,7 +100,8 @@ changes the caller's password and clears the change prompt. Accounts are created
 stdin), never over HTTP. A CLI-issued password is marked as an initial password (`must_change_password`), so the
 web app sends the user to the change-password screen after sign-in and shows a banner until it is changed;
 `--no-change-prompt` is only for service accounts whose password lives in SSM. Migration 0007 marked every
-existing account. Tokens cannot be refreshed: the web app shows when the session ends, warns 5 minutes before
+existing account. Every request reads the account again: a disabled account is refused at once and a changed role or study
+scope applies at once, whatever the token says. Tokens cannot be refreshed: the web app shows when the session ends, warns 5 minutes before
 the 8-hour token expires and then signs the user out. Sign-out drops the token and all cached data in the tab.
 `GET /api/v1/auth/providers` reports which sign-in methods are enabled. To move to OIDC later, set
 `AUTH_MODE=oidc`, `OIDC_JWKS_URL`, `JWT_ISSUER` and `JWT_AUDIENCE`; the staff table then goes unused.
@@ -126,11 +137,13 @@ All host commands run through SSM Run Command (no SSH needed). From the operator
 
 ```bash
 export AWS_REGION=ap-south-1 MSYS_NO_PATHCONV=1   # the second one only in Git Bash on Windows
+I=$(aws ec2 describe-instances --filters Name=tag:Name,Values=shriii-backend Name=instance-state-name,Values=running \
+     --query 'Reservations[0].Instances[0].InstanceId' --output text)
 run() {   # run one shell command on the instance as root and print its output
-  id=$(aws ssm send-command --instance-ids i-0fb9646b9ad18744b --document-name AWS-RunShellScript \
+  id=$(aws ssm send-command --instance-ids "$I" --document-name AWS-RunShellScript \
         --parameters "commands=[\"$1\"]" --query Command.CommandId --output text)
-  aws ssm wait command-executed --command-id "$id" --instance-id i-0fb9646b9ad18744b || true
-  aws ssm get-command-invocation --command-id "$id" --instance-id i-0fb9646b9ad18744b \
+  aws ssm wait command-executed --command-id "$id" --instance-id "$I" || true
+  aws ssm get-command-invocation --command-id "$id" --instance-id "$I" \
         --query '[Status,StandardOutputContent,StandardErrorContent]' --output text
 }
 ```
@@ -144,7 +157,7 @@ run() {   # run one shell command on the instance as root and print its output
 | Reset a staff password | put a new value in `/shriii/prod/admin_initial_password`, then `run "/opt/shriii/src/infra/ec2/create-admin.sh <username> --reset"` |
 | Smoke test | `run "/opt/shriii/src/infra/ec2/synthetic.sh smoke"` |
 | Synthetic demo data | `run "/opt/shriii/src/infra/ec2/synthetic.sh demo synthetic-demo-<yyyymmdd>"` |
-| Shell | `aws ssm start-session --target i-0fb9646b9ad18744b`, or `ssh -i ~/.ssh/shriii-backend.pem ubuntu@52.66.109.32` from the operator IP |
+| Shell | `aws ssm start-session --target "$I"`, or SSH as `ubuntu` with the key pair from the operator IP |
 
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#F2E9FE","primaryTextColor":"#1E1B2E","primaryBorderColor":"#9148D2","secondaryColor":"#FAEECD","secondaryTextColor":"#1E1B2E","secondaryBorderColor":"#CD9200","tertiaryColor":"#F3F1FA","tertiaryTextColor":"#1E1B2E","tertiaryBorderColor":"#A7A3BC","mainBkg":"#F2E9FE","nodeBorder":"#9148D2","nodeTextColor":"#1E1B2E","lineColor":"#AA69E9","textColor":"#857F9E","edgeLabelBackground":"#F9F5FF","clusterBkg":"#F9F5FF","clusterBorder":"#D6B6FB","titleColor":"#762CB1","noteBkgColor":"#FAEECD","noteTextColor":"#1E1B2E","noteBorderColor":"#CD9200","actorBkg":"#F2E9FE","actorBorder":"#9148D2","actorTextColor":"#1E1B2E","actorLineColor":"#AA69E9","signalColor":"#AA69E9","signalTextColor":"#857F9E","labelBoxBkgColor":"#F2E9FE","labelBoxBorderColor":"#9148D2","labelTextColor":"#1E1B2E","loopTextColor":"#857F9E","activationBkgColor":"#E7D5FE","activationBorderColor":"#9148D2","sequenceNumberColor":"#FFFFFF","transitionColor":"#AA69E9","transitionLabelColor":"#857F9E","stateLabelColor":"#1E1B2E","stateBkg":"#F2E9FE","compositeBackground":"#F9F5FF","compositeTitleBackground":"#F2E9FE","attributeBackgroundColorOdd":"#FFFFFF","attributeBackgroundColorEven":"#F9F5FF","relationColor":"#AA69E9","relationLabelBackground":"#F9F5FF","relationLabelColor":"#1E1B2E"}}}%%
@@ -173,8 +186,8 @@ prints the logs and exits non-zero. Migrations are forward-only in practice: a r
 the newest migration still runs against the newer schema, so keep migrations backwards compatible for one
 release.
 
-Pushes to `main` that touch the backend build and push both images (`.github/workflows/images.yml`); the
-deploy is a separate, deliberate step (the command above).
+Pushes to `main` that touch `backend/api`, `contracts`, `stats`, `content` or the image files build and push both
+images (`.github/workflows/images.yml`); the deploy is a separate, deliberate step (the command above).
 
 ### Provisioning a kiosk's device token
 
@@ -231,9 +244,9 @@ within that synthetic study; the check only reads. Disable the account when it i
 
 ### Database network access
 
-Supabase network restrictions allow the database (direct and pooler) only from the Elastic IP `52.66.109.32/32`
-and the operator IP `49.47.131.192/32`; IPv6 is closed. Change them with
-`supabase network-restrictions update --project-ref qcxfjelfjqdvxcjeitiv --db-allow-cidr <cidr> ... --experimental`
+Supabase network restrictions allow the database (direct and pooler) only from the Elastic IP
+and the operator IP; IPv6 is closed. Change them with
+`supabase network-restrictions update --project-ref <project ref> --db-allow-cidr <cidr> ... --experimental`
 (the list is replaced, so pass every CIDR). Running migrations or `bootstrap_roles.py` from another machine
 needs its IP added first.
 
@@ -241,7 +254,7 @@ needs its IP added first.
 
 | Check | Result |
 |---|---|
-| `https://52-66-109-32.sslip.io/healthz`, `/readyz` | 200; `{"database":"ok","identity_database":"ok","migration":"0006"}`; Let's Encrypt certificate (issuer YE2) verifies; HTTP redirects with 308 |
+| `https://<api host>/healthz`, `/readyz` | 200; `{"database":"ok","identity_database":"ok","migration":"0006"}`; Let's Encrypt certificate (issuer YE2) verifies; HTTP redirects with 308 |
 | Headers | HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy present; `Server` removed |
 | Auth | `POST /api/v1/auth/dev-login` 404; `admin` created over SSM and signs in via `/api/v1/auth/login`; wrong password 401 |
 | CORS | a `behavioural-games-*.vercel.app` origin is allowed; an unrelated origin is refused |
@@ -251,7 +264,7 @@ needs its IP added first.
 
 ## Web app on Vercel
 
-Vercel project `behavioural-games` (scope `cxacraftecosystem-8028s-projects`, production
+Vercel project `behavioural-games` (scope `<vercel team>`, production
 `https://behavioural-games.vercel.app`, Git-connected: a merge to `main` deploys production).
 
 A push that changes only Markdown, `docs/`, `.github/` or `.claude/` does not build: the `ignoreCommand` in
@@ -277,7 +290,7 @@ list it (the Vercel CLI never uploads `.git` anyway).
 |---|---|---|
 | `NEXT_PUBLIC_DEMO_MODE` | `0` | `1` |
 | `NEXT_PUBLIC_AUTH_MODE` | `local` | unset (demo sign-in) |
-| `API_PROXY_TARGET` | `https://52-66-109-32.sslip.io` | unset |
+| `API_PROXY_TARGET` | `https://<api host>` | unset |
 | `NEXT_PUBLIC_GOOGLE_CLIENT_ID` | unset until Google is configured | unset |
 
 Change them with `vercel env add <NAME> production` or `vercel env rm <NAME> production` from the repository
@@ -331,11 +344,25 @@ Read-only checks from the operator machine and over SSM Run Command; nothing was
 
 | Check | Result |
 |---|---|
-| Instance | `i-0fb9646b9ad18744b`, t3.small, running since 2026-11-01 20:44 UTC |
+| Instance | t3.small, running since 2026-11-01 20:44 UTC |
 | Deployed tag (`/etc/shriii/deploy.env`) | `1c2c87c302a9905b50f29b7f7585f4f451db8f76` (PR #9, the newest image in ECR; PR #10 changed only provisioning and docs) |
 | `/healthz`, `/readyz` | 200; `{"database":"ok","identity_database":"ok","migration":"0008"}`, the same through the Vercel origin |
 | Containers | api and worker healthy, caddy 2.10, all up 2 days |
 | Memory (`docker stats`, `free -m`) | api 206 MiB / 700 MiB cap, worker 143 MiB / 600 MiB, caddy 13 MiB / 128 MiB; host 851 MiB used of 1,905, 1,054 MiB available; swap 16 KiB of 2 GiB used; load average 0.03 |
+
+## Live check (2026-12-26)
+
+Read only: `aws ec2 describe-instances`, `aws ssm list-commands`, `aws ecr describe-images` and requests to the public
+addresses. Memory was not measured again.
+
+| Check | Result |
+|---|---|
+| Instance | t3.small, running without a restart since 2026-11-01 20:44 UTC |
+| Last deploy | 2026-12-21, tag `578b408fa8953d3eca3f7c119ce2a0f7a33255fd` (PR #15) |
+| Newest image in ECR | `45c951a` of 2026-12-24 (dependency upgrades), not deployed |
+| `/readyz` | 200; `{"status":"ok","checks":{"database":"ok","identity_database":"ok","migration":"0008"}}`, the same through the Vercel origin |
+| `/openapi.json` | equal to `backend/api/openapi.json` on `main` at `c58bae7` |
+| Vercel console | `/`, `/login`, `/kiosk`, `/research` and `/admin` answer 200 |
 
 ## Rotating secrets
 
@@ -363,7 +390,7 @@ run "/opt/shriii/src/infra/ec2/create-admin.sh admin"
 ```
 
 `infra/ec2/provision-ecr.sh` creates the ECR repositories, the GitHub OIDC provider, the push role and the
-instance role's pull policy. GHCR packages under a personal account start private, and their visibility can only
+instance role's pull policy. GHCR packages start private, and their visibility can only
 be changed in the GitHub UI (package settings, Change visibility), which is why the instance pulls from ECR. To
 pull from GHCR instead once the packages are public, add `IMAGE_REGISTRY=ghcr.io/craftecosystem-ui` to
 `/etc/shriii/deploy.env`.
@@ -377,7 +404,7 @@ pull from GHCR instead once the packages are public, add `IMAGE_REGISTRY=ghcr.io
 | Elastic IP / public IPv4 | about $3.6 |
 | Data out | first 100 GB/month free, then about $0.11/GB |
 | SSM standard parameters, Run Command, Session Manager | free |
-| ECR storage (two repositories, newest 30 images each, about 0.4 GB per image) | about $1-3 |
+| ECR storage (two repositories, newest 30 images each, about 0.7 GB per image) | about $1-4 |
 | GHCR, sslip.io, Let's Encrypt | free |
 | **AWS total** | **about $24/month** before data transfer; Supabase is billed separately |
 
@@ -395,14 +422,15 @@ billed at $0.05 per vCPU-hour instead of being throttled.
 
 ```bash
 export AWS_REGION=ap-south-1 MSYS_NO_PATHCONV=1
-I=i-0fb9646b9ad18744b
+I=$(aws ec2 describe-instances --filters Name=tag:Name,Values=shriii-backend Name=instance-state-name,Values=running \
+     --query 'Reservations[0].Instances[0].InstanceId' --output text)
 aws ec2 modify-instance-attribute --instance-id $I --no-disable-api-termination
 aws ec2 terminate-instances --instance-ids $I && aws ec2 wait instance-terminated --instance-ids $I
 aws ec2 release-address --allocation-id $(aws ec2 describe-addresses --filters Name=tag:Name,Values=shriii-backend \
   --query 'Addresses[0].AllocationId' --output text)
 aws ec2 delete-security-group --group-id $(aws ec2 describe-security-groups --filters Name=group-name,Values=shriii-backend \
   --query 'SecurityGroups[0].GroupId' --output text)
-aws ec2 delete-key-pair --key-name shriii-backend && rm -f ~/.ssh/shriii-backend.pem
+aws ec2 delete-key-pair --key-name shriii-backend   # then delete the private key file too
 aws iam remove-role-from-instance-profile --instance-profile-name shriii-backend-ec2 --role-name shriii-backend-ec2
 aws iam delete-instance-profile --instance-profile-name shriii-backend-ec2
 aws iam delete-role-policy --role-name shriii-backend-ec2 --policy-name shriii-prod-ssm-read
@@ -413,7 +441,7 @@ aws iam delete-role-policy --role-name shriii-gha-ecr-push --policy-name shriii-
 aws iam delete-role --role-name shriii-gha-ecr-push
 for r in api worker; do aws ecr delete-repository --repository-name shriii/behavioural-games-$r --force; done
 # The GitHub OIDC provider may be shared with other projects; delete only if nothing else uses it:
-# aws iam delete-open-id-connect-provider --open-id-connect-provider-arn arn:aws:iam::626159998512:oidc-provider/token.actions.githubusercontent.com
+# aws iam delete-open-id-connect-provider --open-id-connect-provider-arn arn:aws:iam::<account id>:oidc-provider/token.actions.githubusercontent.com
 # Only when the whole deployment is retired (destroys the keys the data depends on):
 # aws ssm delete-parameters --names $(aws ssm get-parameters-by-path --path /shriii/prod/ --query 'Parameters[].Name' --output text)
 ```
