@@ -5,8 +5,7 @@ description: The one naming convention for generated data file names in SHRIII B
 
 # Naming: one convention for every generated name
 
-This is the sibling portals' convention (owner correction, 18 Oct 2026;
-`C:/dev/IIT/docs/conventions/NAMING_2026-10-18.md`) applied to this product. The portals will merge,
+This is the sibling portals' convention of 18 October 2026 applied to this product. The portals will merge,
 so a file downloaded from any of them reads the same way.
 
 ## Grammar for file names

@@ -12,7 +12,7 @@ One YAML file per pilot language holds the spoken recording script for every lin
 ## Current state
 
 All 184 lines are drafted in Hindi (Devanagari), Marathi (Devanagari) and Tamil (Tamil script) with the status
-`draft_machine_needs_native_review`. They are machine (LLM-assisted) drafts written as spoken recording scripts:
+`draft_machine_needs_native_review`. They are machine drafts written as spoken recording scripts:
 warm, respectful and simple, with no words that need schooling to understand. The back-translations are the
 drafter's own literal English renderings, there for ITC review. **Nothing here has been checked by a native
 speaker yet**, and nothing may be recorded until a line has gone through native forward translation,

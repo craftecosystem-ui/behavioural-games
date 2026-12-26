@@ -98,8 +98,8 @@ project builds with Android Gradle Plugin 9.4.1, Gradle 9.8.2 and JDK 21 against
 CI installs that JDK from Amazon Corretto (`distribution: corretto`). Eclipse Temurin served it until
 24 December 2026, when Adoptium took `api.adoptium.net` offline during a security incident, so any
 Temurin setup that has to ask that API fails. This job had kept passing on the Temurin 21 that
-GitHub preinstalls on its runners, and moved so that every repository takes its JDK from one vendor. Corretto publishes 17, 21, 25 and 27 for every platform the org's runners use,
-and `setup-java` stops when Corretto's index has no checksum for an archive, where for Zulu it skips
+GitHub preinstalls on its runners, and moved so that every repository takes
+its JDK from one vendor. Corretto publishes 17, 21, 25 and 27 for every platform the org's runners use, and `setup-java` stops when Corretto's index has no checksum for an archive, where for Zulu it skips
 the check.
 
 Capacitor 9's generated `MainActivity` draws the app edge to edge on every Android version, and

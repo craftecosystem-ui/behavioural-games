@@ -5,8 +5,8 @@ This package is the FastAPI service, the PostgreSQL 18 schema (PostgreSQL 17 com
 ## Run
 
 ```bash
-pnpm db:up                                    # docker compose -f infra/compose/docker-compose.yml up -d postgres; this machine maps Postgres to 55432; see note below
-export DATABASE_URL=postgresql+psycopg://dev:dev@localhost:55432/shriii
+pnpm db:up                                    # PostgreSQL 18 in Docker on port 5432; POSTGRES_PORT in infra/compose/.env changes it
+export DATABASE_URL=postgresql+psycopg://dev:dev@localhost:5432/shriii
 uv run shriii-api migrate                     # research DB + identity vault (IDENTITY_DATABASE_URL)
 uv run shriii-api seed --demo                 # instruments, dictionary, games, demo study, dev kiosk token
 uv run shriii-api serve --reload              # http://127.0.0.1:8000/docs
@@ -45,7 +45,7 @@ To run the tests: `uv run pytest backend/api/tests`. They need a reachable Postg
 
 - **Batch checksum.** `UploadBatch.sha256` is the lower-case hex SHA-256 of the RFC 8785 (JCS) serialisation of `session_chunks`. In JavaScript this is `JSON.stringify` with recursively sorted keys. See `shriii_api.canonical`.
 - **Encrypted chunks.** The 32-byte DEK is sealed with libsodium `crypto_box_seal` to the backend X25519 public key, which `POST /api/v1/admin/kiosks` returns. The ciphertext is AES-256-GCM with a 12-byte nonce and no AAD, over NDJSON (one event per line). `none_dev` plaintext chunks are accepted only when `ENV` is dev or test.
-- **Device auth.** Kiosks send `Authorization: Bearer kdt_...`. The device token is shown once when the kiosk is registered. Users send OIDC JWTs (`AUTH_MODE=oidc`), staff tokens from `POST /api/v1/auth/login` (`AUTH_MODE=local`: accounts in `governance.staff_users`, created with `shriii-api create-staff-user`, password on stdin), or in dev a token from `POST /api/v1/auth/dev-login`.
+- **Device auth.** Kiosks send `Authorization: Bearer kdt_...`. The device token is shown once when the kiosk is registered. Users send OIDC JWTs (`AUTH_MODE=oidc`), staff tokens from `POST /api/v1/auth/login` (`AUTH_MODE=local`: accounts in `governance.staff_users`, created with `shriii-api create-staff-user`, password on stdin; every request reads the account again, so a disabled account or changed roles act at once), or in dev a token from `POST /api/v1/auth/dev-login`.
 - **Per-event statuses.** Each event gets one of `accepted`, `duplicate`, `parked`, `rejected_terminal` or `retryable`. A replayed `batch_id` returns the stored result with `duplicate_batch=true`.
 
 ## Data layout

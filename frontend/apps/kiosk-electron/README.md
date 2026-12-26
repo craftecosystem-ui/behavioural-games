@@ -1,6 +1,6 @@
 # @shriii/kiosk-electron — kiosk runtime
 
-Hardened Electron (44.x) shell for the offline kiosk (KSK-01, KSK-07, KSK-08, KSK-11). It loads the
+Hardened Electron (45.x) shell for the offline kiosk (KSK-01, KSK-07, KSK-08, KSK-11). It loads the
 built `frontend/apps/kiosk` renderer and owns everything that needs Node: the encrypted SQLite outbox, the
 uploader, the thermal printer and updates.
 
@@ -29,7 +29,10 @@ Renderer (kiosk-game logger) → `IpcOutbox` (`src/renderer-bridge`) → IPC →
 `SHRIII_KIOSK_ID`, `SHRIII_API_ORIGIN`, `SHRIII_RECIPIENT_KEYS` (backend public keys JSON),
 `SHRIII_PRINTER` (`virtual[:dir]`, `tcp://host:9100`, `device:/dev/usb/lp0`, `none`),
 `SHRIII_UPDATE_FEED`, `SHRIII_UPDATE_RING`, `SHRIII_UPDATE_PUBKEY`, `SHRIII_OUTBOX_POLICY`,
-`SHRIII_KIOSK_DEV_URL` (unpackaged only), `SHRIII_KIOSK_WINDOWED=1`. Packaged builds require a
+`SHRIII_KIOSK_DEV_URL` (unpackaged only), `SHRIII_KIOSK_WINDOWED=1`,
+`SHRIII_DEVICE_TOKEN` and `SHRIII_ALLOW_WEAK_KEK` (default `false`: a device key that the system can only keep in a
+plain file or as basic text is refused, and no session starts; the snap's launcher sets it to `true` because its disk
+is encrypted). Packaged builds require a
 provisioned kiosk id and backend keys (fail closed: no keys → no sessions).
 
 ## Updates (scaffold)
