@@ -9,7 +9,7 @@ Where the two disagree, this file decides. Everything not mentioned here follows
 
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#F2E9FE","primaryTextColor":"#1E1B2E","primaryBorderColor":"#9148D2","secondaryColor":"#FAEECD","secondaryTextColor":"#1E1B2E","secondaryBorderColor":"#CD9200","tertiaryColor":"#F3F1FA","tertiaryTextColor":"#1E1B2E","tertiaryBorderColor":"#A7A3BC","mainBkg":"#F2E9FE","nodeBorder":"#9148D2","nodeTextColor":"#1E1B2E","lineColor":"#AA69E9","textColor":"#857F9E","edgeLabelBackground":"#F9F5FF","clusterBkg":"#F9F5FF","clusterBorder":"#D6B6FB","titleColor":"#762CB1","noteBkgColor":"#FAEECD","noteTextColor":"#1E1B2E","noteBorderColor":"#CD9200","actorBkg":"#F2E9FE","actorBorder":"#9148D2","actorTextColor":"#1E1B2E","actorLineColor":"#AA69E9","signalColor":"#AA69E9","signalTextColor":"#857F9E","labelBoxBkgColor":"#F2E9FE","labelBoxBorderColor":"#9148D2","labelTextColor":"#1E1B2E","loopTextColor":"#857F9E","activationBkgColor":"#E7D5FE","activationBorderColor":"#9148D2","sequenceNumberColor":"#FFFFFF","transitionColor":"#AA69E9","transitionLabelColor":"#857F9E","stateLabelColor":"#1E1B2E","stateBkg":"#F2E9FE","compositeBackground":"#F9F5FF","compositeTitleBackground":"#F2E9FE","attributeBackgroundColorOdd":"#FFFFFF","attributeBackgroundColorEven":"#F9F5FF","relationColor":"#AA69E9","relationLabelBackground":"#F9F5FF","relationLabelColor":"#1E1B2E"}}}%%
-flowchart LR
+flowchart TB
   PLAN["IMPLEMENTATION_PLAN.md<br/>science: constructs, gates, privacy"] --> BD
   SPEC["agent-implementation-spec.md<br/>product: routes, DB, dashboards"] --> BD
   NOTE["Concept note"] -.-> PLAN
@@ -53,7 +53,7 @@ flowchart LR
 | Hosting | AWS ap-south-1 | Docker, IaC | Docker Compose for dev/pilot; IaC deferred. | Keep it simple. |
 | Languages | hi-IN, mr-IN, ta-IN placeholders | — | Same + `en-IN` for development. | — |
 
-## Where the decisions stand (2026-11-04)
+## Where the decisions stand (2026-12-26)
 
 The table above records iteration 1 as decided. Later work kept every non-negotiable and moved these decisions on:
 
@@ -64,7 +64,7 @@ The table above records iteration 1 as decided. Later work kept every non-negoti
 | ASR | Web Speech dev adapter; sherpa-onnx later | `@shriii/asr-sherpa` keyword-spotting adapter built, opt-in, not field-tested; touch still always works |
 | Psychometrics | Python now, R later behind `RBackend` | Both: the R package `shriiipsy` (lavaan, mirt, lordif, lme4, cNORM, GAMLSS) runs through `stats/rbridge` and has its own CI workflow |
 | Criterion capture | In-app administration plus CSV/XLSX import | Same, plus `frontend/apps/card-sort-app`, a Capacitor tablet app for the criterion card sort at supervised sites |
-| Auth | OIDC-ready, dev JWT login | Production runs `AUTH_MODE=local`: staff accounts with scrypt hashes, a five-failure lockout, 8-hour bearer tokens and a forced first password change. Google ID-token sign-in is built and off until a client id is set. `AUTH_MODE=oidc` stays the switch to a provider |
+| Auth | OIDC-ready, dev JWT login | Production runs `AUTH_MODE=local`: staff accounts with scrypt hashes, a five-failure lockout, 8-hour bearer tokens and a forced first password change; every request reads the account again, so disabling it or changing its roles acts at once. Google ID-token sign-in is built and off until a client id is set. `AUTH_MODE=oidc` stays the switch to a provider |
 | Hosting | Docker Compose, IaC deferred | Console on Vercel; API, worker and Caddy on one EC2 t3.small in `ap-south-1` (Docker Compose, images from ECR, secrets from SSM); Postgres on Supabase Pro in Mumbai. OpenTofu modules exist but the pilot does not use them |
 | Database engine | PostgreSQL 18 | 18 in development and CI; Supabase runs 17, so CI proves every migration on both |
 | Updates | Renovate | Dependabot (`.github/dependabot.yml`), grouped weekly with a 7-day soak |
