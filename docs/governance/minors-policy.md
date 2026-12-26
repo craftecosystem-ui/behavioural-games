@@ -10,9 +10,10 @@
 3. There is no guardian or parental-consent branch in the kiosk.
 4. The setting `allow_minors` cannot be switched on by configuration alone. The policy validator rejects any
    deployment policy with `allow_minors = true` unless every precondition in section 4 is met and recorded.
-   **Implementation status (2026-10-21):** the deployment-policy validator (PRV-01) is not built yet, and no
-   `allow_minors` configuration key exists in code. Until it exists there is no way to enable minors at all:
-   the kiosk has no guardian branch, and an under-18 band ends the session with nothing persisted
+   **Implementation status (2026-12-26):** the validator (PRV-01) is built. The API
+   (`backend/api/src/shriii_api/services/policy_signing.py`) and the admin console refuse to sign any policy with
+   `allow_minors = true`; it cannot record the preconditions yet, so there is no way to enable minors at all. The
+   kiosk has no guardian branch, and an under-18 band ends the session with nothing persisted
    (`frontend/packages/kiosk-game/src/onboarding/screens/bands.ts`).
 
 ## 2. Why

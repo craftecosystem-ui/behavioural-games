@@ -73,6 +73,11 @@ the wave-1 text.
 | C-35 | Implemented | All production secrets in SSM; the settings validator refuses dev defaults with `ENV=prod` |
 | C-36 | Gap | No branch protection rule on `main` and no CODEOWNERS file |
 
+Since then (26 December 2026, `main` at `c58bae7`): C-10 also covers the study scope of erasure requests, session
+links, report withdrawal and jobs (PR #15, `test_erasure.py`, `test_rbac.py`, `test_jobs.py`), and staff roles are read
+from the account on every request. The kiosk refuses a device key held in a plain file or as basic text unless the image
+sets `SHRIII_ALLOW_WEAK_KEK`. C-36 is still a gap.
+
 ## Coverage by plan feature
 
 | Feature | Controls | Overall wave-1 state |

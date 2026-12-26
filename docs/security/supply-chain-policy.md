@@ -39,7 +39,7 @@ record.
 | Ecosystem | Rule |
 |---|---|
 | Python (uv workspace) | `uv.lock` committed. CI runs `uv sync --locked` (fails on drift). Production images install from the lock with hashes (`uv export --format requirements-txt` keeps hashes by default; install with `pip install --require-hashes` or `uv pip sync`). Python version pinned in `requires-python` and the image tag pinned by digest. |
-| JavaScript (pnpm 12 workspace) | `pnpm-lock.yaml` committed. CI runs `pnpm install --frozen-lockfile`. Set in `pnpm-workspace.yaml`: `minimumReleaseAge: 10080` (7 days) and an explicit `onlyBuiltDependencies` allow-list so dependency install scripts do not run unless approved (pnpm blocks lifecycle scripts by default). |
+| JavaScript (pnpm 12 workspace) | `pnpm-lock.yaml` committed. CI runs `pnpm install --frozen-lockfile`. pnpm blocks lifecycle scripts by default; `allowBuilds` in `pnpm-workspace.yaml` approves the few that may run. Still to be set there: `minimumReleaseAge: 10080` (7 days); today the 7-day soak comes from Dependabot, and pnpm keeps its own default. |
 | Containers | Base images pinned by digest (`python:3.15-slim@sha256:...`, `postgres:18@sha256:...`); rebuilt weekly for OS patches. |
 | GitHub Actions | Third-party actions pinned by full commit SHA with a version comment; Dependabot updates them. |
 | Kiosk OS | Snap revisions pinned per ring and per wave with validation sets ([kiosk-hardening-ubuntu-core.md](kiosk-hardening-ubuntu-core.md) §8). |
@@ -113,6 +113,18 @@ Track each advisory as an issue with the reachability analysis. Kiosk fixes duri
 PLT-09 emergency override record.
 
 ## 9. Current state
+
+### 2026-12-26
+
+What changed since the table of 4 November:
+
+| Policy item | State |
+|---|---|
+| Cross-ecosystem scan | OSV-Scanner action 2.8.1 |
+| Open exceptions | Two in `osv-scanner.toml`, each naming one advisory, both until 2027-01-23: glob 7.2.3 (GHSA-c6wh-w8c3-cv3g) and Pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9). The `minimatch` exception is gone |
+| Android JDK | The card-sort build takes JDK 21 from Amazon Corretto; `setup-java` checks its checksum |
+| Kiosk releases | `kiosk-release.yml` writes a CycloneDX SBOM and cosign signatures and fails closed without signing material; it has published no release |
+| Still missing | As on 4 November, SBOMs and signatures of the pilot's backend images included |
 
 ### 2026-11-04
 

@@ -19,7 +19,7 @@ Load and capacity findings that affect availability (threat A-05, finding SF-01)
 [`tools/loadtest/RESULTS.md`](../../tools/loadtest/RESULTS.md), with proposed patches in
 `tools/loadtest/proposals/`.
 
-## Where things stand (2026-11-04)
+## Where things stand (2026-12-26)
 
 The documents below were written against the wave-1 code (`1b01cae`, 2026-10-21). Since then a production pilot
 went live on synthetic data (Vercel console, EC2 API behind Caddy, Supabase Postgres), and the CI security
@@ -27,12 +27,14 @@ pipeline started running. What moved:
 
 | Area | Now | Detail |
 |---|---|---|
-| CI scanning | CodeQL on every PR, every push to `main` and weekly; OSV-Scanner 2.7 on every PR and daily over `uv.lock` and every document of `pnpm-lock.yaml`; Dependabot weekly with a 7-day soak; every action pinned by commit SHA | [supply-chain-policy.md](supply-chain-policy.md#9-current-state) |
+| CI scanning | CodeQL on every PR, every push to `main` and weekly; OSV-Scanner 2.8 on every PR and daily over `uv.lock` and every document of `pnpm-lock.yaml`; Dependabot weekly with a 7-day soak; every action pinned by commit SHA | [supply-chain-policy.md](supply-chain-policy.md#9-current-state) |
 | Edge | Caddy terminates TLS (Let's Encrypt), sends HSTS, CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, caps bodies at 2 MB (10 MB for criterion imports) | [../deploy/aws-ec2.md](../deploy/aws-ec2.md#edge-caddy) |
-| Staff sign-in | Password accounts (scrypt, five-failure lockout for 15 minutes, 8-hour tokens, forced first change); no MFA yet | [../deploy/aws-ec2.md](../deploy/aws-ec2.md#api-settings) |
+| Staff sign-in | Password accounts (scrypt, five-failure lockout for 15 minutes, 8-hour tokens, forced first change); every request reads the account again, so disabling it acts at once; no MFA yet | [../deploy/aws-ec2.md](../deploy/aws-ec2.md#api-settings) |
+| Console | Sends its own CSP, HSTS, `X-Frame-Options: DENY` and `Referrer-Policy: no-referrer` | `frontend/apps/web/next.config.ts` |
+| Study scope | Erasure requests, session links, report withdrawal and jobs check the study or the caller since the audit of 19 December | `backend/api/tests/test_erasure.py`, `test_rbac.py`, `test_jobs.py` |
 | Secrets | Every key in SSM Parameter Store (SecureString), rendered to a root-only file at deploy; none in the repo, images or user data | [../deploy/aws-ec2.md](../deploy/aws-ec2.md#ssm-parameters-shriiiprod-securestring) |
 | Identity vault | A separate database (`shriii_identity`) with its own login in production; the code fallback (SF-04) is still there | [../deploy/supabase.md](../deploy/supabase.md#databases-and-roles) |
-| Kiosk | Electron fuses and ASAR integrity set at packaging; remote commands Ed25519-signed with a key pinned into the build | [scan-findings.md](scan-findings.md#0-status-on-2026-11-04) |
+| Kiosk | Electron fuses and ASAR integrity set at packaging; remote commands Ed25519-signed with a key pinned into the build; a device key kept only in a plain file or as basic text is refused unless the image allows it because its disk is encrypted | [scan-findings.md](scan-findings.md#0-status-on-2026-11-04) |
 | Repository | `main` has no branch protection rule; changes land through pull requests by convention | C-36 in [controls-matrix.md](controls-matrix.md#changes-since-wave-1-2026-11-04) |
 
 ```mermaid

@@ -10,7 +10,8 @@ Supabase Postgres and password sign-in for staff; the CI security pipeline runs 
 Dependabot; SF-09 (Electron fuses) is fixed and SF-02, SF-04, SF-07 and SF-14 are mitigated in the pilot. The
 per-finding table is in [scan-findings.md](scan-findings.md#0-status-on-2026-11-04), the pilot's trust boundaries
 in [data-flows.md](data-flows.md#production-pilot-as-deployed-2026-11-04), and the control changes in
-[controls-matrix.md](controls-matrix.md#changes-since-wave-1-2026-11-04).
+[controls-matrix.md](controls-matrix.md#changes-since-wave-1-2026-11-04). The state of December is in
+[README.md](README.md#where-things-stand-2026-12-26).
 
 Read with: [data-flows.md](data-flows.md) (diagrams and trust boundaries),
 [controls-matrix.md](controls-matrix.md) (control IDs `C-nn` used below),

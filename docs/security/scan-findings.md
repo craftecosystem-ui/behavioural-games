@@ -32,6 +32,12 @@ New since wave 1: OSV-Scanner 2.7 found six npm advisories in build tooling and 
 in the load-test client. All are fixed by upgrades or pnpm overrides except `minimatch` 3.1.5, which has a
 version-scoped exception in `osv-scanner.toml` that expires on 31 December 2026 (PR #7).
 
+**Since then (26 December 2026).** SF-03, SF-04 and SF-11 were looked up again in the code of `main` at `c58bae7` and
+stand as above, and the patches for SF-01 are still not applied. SF-08 moved a little: with `AUTH_MODE=local` every
+request reads the staff account again, so a disabled account or a changed role acts at once; there is still no MFA.
+The `minimatch` exception is gone. Two others name one advisory each and expire on 23 January 2027: glob 7.2.3
+(GHSA-c6wh-w8c3-cv3g, build tooling only) and Pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9, no fixed release yet).
+
 ## 1. Tools run
 
 | Tool | Version | Scope | Command (abridged) | Result |
