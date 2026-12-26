@@ -23,7 +23,8 @@ All tool tests at once: `uv run pytest cicd/plan-lint cicd/trial-budget cicd/scr
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `ci.yml` | push to main, pull request, merge queue, manual | Plan lint and trial budget; Node lint, typecheck, test, build; Python ruff, mypy, pytest against PostgreSQL 18 and a small recovery run; side tools (`tools/audio-pipeline`, `tools/asr-bakeoff`, `frontend/packages/session-crypto/python`); Playwright smoke; Docker images and the compose stack; OpenTofu validate. `CI OK` is the single required check. |
+| `ci.yml` | push to main, pull request, merge queue, manual | Plan lint and trial budget; Node lint, typecheck, test, build; Python ruff, mypy, pytest against PostgreSQL 18 and a small recovery run; side tools (`tools/audio-pipeline`, `tools/asr-bakeoff`, `frontend/packages/session-crypto/python`); Playwright smoke; Docker images and the compose stack; OpenTofu validate. `CI OK` sums up all jobs; `main` has no protection rule yet, so nothing enforces it. |
+| `session-e2e.yml` | push to main, pull request, merge queue, manual | A bot plays one full session of each pathway; kiosk to API to scoring on PostgreSQL 18; the fast demo pipeline with the research pages on the live API. |
 | `schema-compat.yml` | pull requests touching `contracts/schemas` or `contracts/migrations`, pushes to main touching the schemas | Compares the PR's schemas with the merge base using `cicd/scripts/schema_compat.py`. |
 | `codeql.yml` | push to main, pull request, weekly | CodeQL for JavaScript/TypeScript, Python and Actions (`.github/codeql/codeql-config.yml` excludes generated code). |
 | `osv-scanner.yml` | push to main, pull request, merge queue, daily | Vulnerability scan of `pnpm-lock.yaml`, `uv.lock` and container bases. |
@@ -32,6 +33,12 @@ All tool tests at once: `uv run pytest cicd/plan-lint cicd/trial-budget cicd/scr
 | `deploy.yml` | manual (until the AWS environment exists) | Builds the api, worker, web and kiosk images, pushes and signs them, runs migrations (`cicd/scripts/ecs_migrate.sh`) and applies OpenTofu for staging or production. |
 | `r-psychometrics.yml` | push to main; pull requests touching `stats/r-psychometrics`, `stats/rbridge`, `stats/validation` or the gates | Builds the pinned R image, runs testthat inside it, then the `r`-marked bridge tests. |
 | `nightly-sim.yml` | nightly, manual | Full parameter-recovery run (n = 400) and the slow simulator/validation tests; opens an issue on failure. |
+| `measurement-science.yml` | nightly, manual, PRs touching scoring, the simulator, the measurement model or `docs/science` | Lint, types and fast tests, the slow recovery suite and the VAL-02 trial study. |
 | `loadtest.yml` | nightly, manual, PRs touching the harness | Ingestion load test against PostgreSQL 18; results are uploaded as the `loadtest-<run id>` artifact. |
+| `images.yml` | push to main touching the backend, contracts, stats, content or the image files; manual | Builds the api and worker images, pushes them to GHCR and mirrors them to ECR for the pilot. It does not deploy: that is `infra/ec2/deploy.sh` ([aws-ec2.md](../docs/deploy/aws-ec2.md#operations)). |
+| `kiosk-image.yml` | pushes and pull requests touching the kiosk image, PKI, provisioning or the Electron runtime; manual | Provisioning CLI tests, shellcheck, a PKI smoke test with a real step-ca, the app and gadget snaps; signing and the full image only by hand. |
+| `card-sort-app.yml` | pushes and pull requests touching the app or the contracts, manual | Web bundle, unit tests and Playwright smoke; an unsigned Android debug APK. |
+| `tools-timing-replay.yml` | pushes and pull requests touching the two tools or what they read, manual | Tests of the timing calibration (analysis and page) and of the session replay. |
+| `readme-check.yml` | changes to `README.md`, `docs/**/*.md`, the README kit or `.claude/skills` on any branch, manual | Generated pictures up to date, links and images, every mermaid diagram as github.com draws it, a preview of the README. |
 
 Dependabot reads its configuration from `.github/dependabot.yml`.
